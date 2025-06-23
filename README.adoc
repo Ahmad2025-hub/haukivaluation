@@ -4,7 +4,7 @@
 :icons: font
 :source-highlighter: highlightjs
 
-== What is this project?
+== About this Project
 
 This repository contains the codebase for hauKIvaluation, a full-stack web application built with SvelteKit. The goal of the project is to enable clients to evaluate responses to specific questions by marking them as appropriate or inappropriate. These evaluations help the development team collect a dataset for system evaluation and improvement.
 
