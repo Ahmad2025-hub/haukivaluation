@@ -1,0 +1,106 @@
+= SvelteKit 👋
+:toc: left
+:toclevels: 3
+:icons: font
+:source-highlighter: highlightjs
+
+== How to Install 🚀
+
+=== Prerequisites 📋
+
+*Required Software:*
+
+* *Docker Desktop*: Version 20.10+ - https://docs.docker.com/get-docker/[Download here]
+* *Docker Compose*: Version 2.0+ (included with Docker Desktop)
+* *Git*: For cloning the repository
+* *Make*: Optional for Linux/macOS users (Windows users can skip this)
+** Usually pre-installed on Linux/Mac
+** Windows: https://gnuwin32.sourceforge.net/packages/make.htm[GNU Make for Windows] or https://chocolatey.org/packages/make[Chocolatey install]
+** Alternative: https://www.gnu.org/software/make/[Installation Guide]
+
+*Verify Installation Versions:*
+
+[source,bash]
+----
+docker --version
+docker compose version
+git --version
+make --version  # Optional
+----
+
+=== First-Time Setup 🎯
+
+*Complete setup for new users:*
+
+. *Clone Repository through HTTPS or SSH*
++
+[source,bash]
+----
+# HTTPS
+git clone https://gitlab.dit.htwk-leipzig.de/projekt2025-h-hauk-betreuungsintelligenz/haukivaluation.git
+cd haukivaluation
+
+# OR SSH
+git clone git@gitlab.dit.htwk-leipzig.de:projekt2025-h-hauk-betreuungsintelligenz/haukivaluation.git
+cd haukivaluation
+----
+
+. *Build and Start All Services*
++
+--
+*Option A: With `make` (Linux/macOS only)*
+
+[source,bash]
+----
+make startAndBuild
+----
+
+*Option B: With Docker Compose (recommended for Windows or if `make` is unavailable)*
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml up -d --build
+----
+--
+
+. *Access Application*
++
+*Frontend Interface*: http://localhost:5173
+
+=== Daily Development Workflow
+
+*Start Services:*
+
+==== Option A: With `make` (Linux/macOS only)
+
+[source,bash]
+----
+make upDev
+----
+
+==== Option B: With Docker Compose (Windows/Universal)
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml up -d
+----
+
+*Stop Services:*
+
+==== Option A: With `make` (Linux/macOS only)
+
+[source,bash]
+----
+make downDev
+----
+
+==== Option B: With Docker Compose (Windows/Universal)
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml down
+----
+
+*Restart After Code Changes:*
+
+*No restart needed* 
