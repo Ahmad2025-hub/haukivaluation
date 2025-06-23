@@ -69,32 +69,32 @@ docker-compose -f docker-compose.dev.yml up -d --build
 
 === Daily Development Workflow
 
-*Start Services:*
+==== Start Services
 
-==== Option A: With `make` (Linux/macOS only)
+*Option A: With `make` (Linux/macOS only)*
 
 [source,bash]
 ----
 make upDev
 ----
 
-==== Option B: With Docker Compose (Windows/Universal)
+*Option B: With Docker Compose (Windows/Universal)*
 
 [source,bash]
 ----
 docker-compose -f docker-compose.dev.yml up -d
 ----
 
-*Stop Services:*
+==== Stop Services
 
-==== Option A: With `make` (Linux/macOS only)
+*Option A: With `make` (Linux/macOS only)*
 
 [source,bash]
 ----
 make downDev
 ----
 
-==== Option B: With Docker Compose (Windows/Universal)
+*Option B: With Docker Compose (Windows/Universal)*
 
 [source,bash]
 ----
