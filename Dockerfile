@@ -13,4 +13,4 @@ COPY . .
 
 HEALTHCHECK CMD curl --silent --fail http://localhost:5173 || exit 1
 
-CMD ["npm", "run", "dev", "--", "--host"]
+CMD ["npm", "run", "dev"]
