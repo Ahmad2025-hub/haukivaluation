@@ -12,7 +12,7 @@ This repository contains the codebase for hauKIvaluation, a full-stack web appli
 
 We use SvelteKit for both the frontend and backend of this application. Because SvelteKit is already used by OpenWebUI (which we forked in [HauKIchat](https://gitlab.dit.htwk-leipzig.de/projekt2025-h-hauk-betreuungsintelligenz/open-webui-fork)) the decision to use SvelteKit for HauKIvaluation introduces no additional technology to our stack. This reduces the amount of knowledge required to contribute effectively to the HauKI project.
 
-Additionally SvelteKit is good fit, because it offers a intuitvie, modern, but flexible framework with built-in routing, server-side rendering, and API support — making it ideal for building a fast, responsive user interface and integrating seamlessly with our backend services and database.
+Additionally SvelteKit is good fit, because it offers a intuitive, modern, but flexible framework with built-in routing, server-side rendering, and API support — making it ideal for building a fast, responsive user interface and integrating seamlessly with our backend services and database.
 
 == How to Install 🚀
 
