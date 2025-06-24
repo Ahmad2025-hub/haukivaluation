@@ -1,4 +1,3 @@
-
 #Choose compose-engine automatically
 ifneq ($(shell which docker-compose 2>/dev/null),)
     COMPOSE := docker-compose
@@ -16,7 +15,6 @@ SERVICE_NAME=sveltekit
 #For first-time use or after update on Dockerfile, Dependencies, etc
 startAndBuild:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d --build
-
 #For everyday workflow, if only code in .svelte, .css, etc was changed	
 upDev:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d
@@ -32,7 +30,3 @@ stop:
 
 ps:
 	$(COMPOSE) -f $(COMPOSE_FILE) ps
-
-
-
-
