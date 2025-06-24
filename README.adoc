@@ -10,7 +10,9 @@ This repository contains the codebase for hauKIvaluation, a full-stack web appli
 
 === Why SvelteKit?
 
-We use SvelteKit for both the frontend and backend of this application. SvelteKit offers a modern, flexible framework with built-in routing, server-side rendering, and API support — making it ideal for building a fast, responsive user interface and integrating seamlessly with our backend services and database.
+We use SvelteKit for both the frontend and backend of this application. Because SvelteKit is already used by OpenWebUI (which we forked in [HauKIchat](https://gitlab.dit.htwk-leipzig.de/projekt2025-h-hauk-betreuungsintelligenz/open-webui-fork)) the decision to use SvelteKit for HauKIvaluation introduces no additional technology to our stack. This reduces the amount of knowledge required to contribute effectively to the HauKI project.
+
+Additionally SvelteKit is good fit, because it offers a intuitvie, modern, but flexible framework with built-in routing, server-side rendering, and API support — making it ideal for building a fast, responsive user interface and integrating seamlessly with our backend services and database.
 
 == How to Install 🚀
 
@@ -60,7 +62,7 @@ cd haukivaluation
 
 [source,bash]
 ----
-make startAndBuild
+make startAndBuildDev
 ----
 
 *Option B: With Docker Compose (recommended for Windows or if `make` is unavailable)*
@@ -83,7 +85,7 @@ docker-compose -f docker-compose.dev.yml up -d --build
 
 [source,bash]
 ----
-make upDev
+make devUp
 ----
 
 *Option B: With Docker Compose (Windows/Universal)*
@@ -99,7 +101,7 @@ docker-compose -f docker-compose.dev.yml up -d
 
 [source,bash]
 ----
-make downDev
+make devDown
 ----
 
 *Option B: With Docker Compose (Windows/Universal)*

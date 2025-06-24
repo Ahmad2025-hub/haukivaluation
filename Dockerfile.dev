@@ -11,6 +11,4 @@ RUN npm install
 
 COPY . .
 
-CMD ["npm", "run", "dev"]
-
 HEALTHCHECK CMD curl --silent --fail http://localhost:5173 || exit 1

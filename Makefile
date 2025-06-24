@@ -13,20 +13,11 @@ COMPOSE_FILE=docker-compose.dev.yml
 SERVICE_NAME=sveltekit
 
 #For first-time use or after update on Dockerfile, Dependencies, etc
-startAndBuild:
+startAndBuildDev:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d --build
 #For everyday workflow, if only code in .svelte, .css, etc was changed	
-upDev:
+devUp:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d
 
-downDev:
+devDown:
 	$(COMPOSE) -f $(COMPOSE_FILE) down
-
-start:
-	$(COMPOSE) start
-
-stop:
-	$(COMPOSE) stop
-
-ps:
-	$(COMPOSE) -f $(COMPOSE_FILE) ps
