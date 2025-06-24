@@ -1,0 +1,116 @@
+= SvelteKit 👋
+:toc: left
+:toclevels: 3
+:icons: font
+:source-highlighter: highlightjs
+
+== About this Project
+
+This repository contains the codebase for hauKIvaluation, a full-stack web application built with SvelteKit. The goal of the project is to enable clients to evaluate responses to specific questions by marking them as appropriate or inappropriate. These evaluations help the development team collect a dataset for system evaluation and improvement.
+
+=== Why SvelteKit?
+
+We use SvelteKit for both the frontend and backend of this application. Because SvelteKit is already used by OpenWebUI (which we forked in [HauKIchat](https://gitlab.dit.htwk-leipzig.de/projekt2025-h-hauk-betreuungsintelligenz/open-webui-fork)) the decision to use SvelteKit for HauKIvaluation introduces no additional technology to our stack. This reduces the amount of knowledge required to contribute effectively to the HauKI project.
+
+Additionally SvelteKit is good fit, because it offers a intuitive, modern, but flexible framework with built-in routing, server-side rendering, and API support — making it ideal for building a fast, responsive user interface and integrating seamlessly with our backend services and database.
+
+== How to Install 🚀
+
+=== Prerequisites 📋
+
+*Required Software:*
+
+* *Docker Desktop*: Version 20.10+ - https://docs.docker.com/get-docker/[Download here]
+* *Docker Compose*: Version 2.0+ (included with Docker Desktop)
+* *Git*: For cloning the repository
+* *Make*: Optional for Linux/macOS users (Windows users can skip this)
+** Usually pre-installed on Linux/Mac
+** Windows: https://gnuwin32.sourceforge.net/packages/make.htm[GNU Make for Windows] or https://chocolatey.org/packages/make[Chocolatey install]
+** Alternative: https://www.gnu.org/software/make/[Installation Guide]
+
+*Verify Installation Versions:*
+
+[source,bash]
+----
+docker --version
+docker compose version
+git --version
+make --version  # Optional
+----
+
+=== First-Time Setup 🎯
+
+*Complete setup for new users:*
+
+. *Clone Repository through HTTPS or SSH*
++
+[source,bash]
+----
+# HTTPS
+git clone https://gitlab.dit.htwk-leipzig.de/projekt2025-h-hauk-betreuungsintelligenz/haukivaluation.git
+cd haukivaluation
+
+# OR SSH
+git clone git@gitlab.dit.htwk-leipzig.de:projekt2025-h-hauk-betreuungsintelligenz/haukivaluation.git
+cd haukivaluation
+----
+
+. *Build and Start All Services*
++
+--
+*Option A: With `make` (Linux/macOS only)*
+
+[source,bash]
+----
+make startAndBuildDev
+----
+
+*Option B: With Docker Compose (recommended for Windows or if `make` is unavailable)*
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml up -d --build
+----
+--
+
+. *Access Application*
++
+*Frontend Interface*: http://localhost:5173
+
+=== Daily Development Workflow
+
+==== Start Services
+
+*Option A: With `make` (Linux/macOS only)*
+
+[source,bash]
+----
+make devUp
+----
+
+*Option B: With Docker Compose (Windows/Universal)*
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml up -d
+----
+
+==== Stop Services
+
+*Option A: With `make` (Linux/macOS only)*
+
+[source,bash]
+----
+make devDown
+----
+
+*Option B: With Docker Compose (Windows/Universal)*
+
+[source,bash]
+----
+docker-compose -f docker-compose.dev.yml down
+----
+
+*Restart After Code Changes:*
+
+*No restart needed* 
