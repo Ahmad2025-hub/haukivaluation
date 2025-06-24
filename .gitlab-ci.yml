@@ -1,0 +1,4 @@
+test-job:
+  stage: test
+  script:
+    - echo "This job is here, so that GitLab CI is happy in Merge Requests as long as we don't have a proper pipeline declaration!"
