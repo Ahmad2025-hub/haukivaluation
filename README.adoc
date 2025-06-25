@@ -113,4 +113,61 @@ docker-compose -f docker-compose.dev.yml down
 
 *Restart After Code Changes:*
 
-*No restart needed*
+*No restart needed* 
+
+== Production Environment
+
+=== Build and Deploy Production
+
+*Production-ready deployment:*
+
+[source,bash]
+----
+docker-compose -f docker-compose.yaml up --build -d
+
+docker-compose -f docker-compose.yaml up --build
+----
+
+=== Production Features
+
+* *Multi-stage Docker build* for optimized image size
+* *Security* with non-root user execution
+* *Health checks* for container monitoring
+
+=== Production Access
+
+*Application URL*: http://localhost:3000
+
+=== Stop Production Services
+
+[source,bash]
+----
+docker-compose -f docker-compose.yaml down
+----
+
+=== Production Monitoring
+
+*Check container health:*
+
+[source,bash]
+----
+docker ps
+
+docker logs haukivaluation-prod
+
+docker stats haukivaluation-prod
+----
+
+== Architecture Notes
+
+=== Docker Configuration
+
+* *Development*: Uses `Dockerfile.dev` with volume mounting and dev server
+* *Production*: Uses multi-stage `Dockerfile` with security hardening
+* *Health Checks*: Production includes health monitoring for container orchestration
+
+=== Security Considerations
+
+* Production containers run as non-root user (`sveltekit`)
+* Minimal production images with only required dependencies
+* Health checks for early detection of application issues
