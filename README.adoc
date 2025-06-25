@@ -123,9 +123,12 @@ docker-compose -f docker-compose.dev.yml down
 
 [source,bash]
 ----
-docker-compose -f docker-compose.yaml up --build -d
-
 docker-compose -f docker-compose.yaml up --build
+----
+
+[source,bash]
+----
+docker-compose -f docker-compose.yaml up --build -d
 ----
 
 === Production Features
@@ -152,9 +155,15 @@ docker-compose -f docker-compose.yaml down
 [source,bash]
 ----
 docker ps
+----
 
+[source,bash]
+----
 docker logs haukivaluation-prod
+----
 
+[source,bash]
+----
 docker stats haukivaluation-prod
 ----
 
