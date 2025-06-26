@@ -33,8 +33,9 @@ deploy_job:
     - echo -e "Host *\n  IdentityFile ~/.ssh/id_rsa\n  StrictHostKeyChecking no" > ~/.ssh/config
   script:
     - ssh "$SERVER_USER@$SERVER_IP" "echo 'Verbindung hat geklappt'"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git checkout $CI_COMMIT_REF_NAME"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git pull origin $CI_COMMIT_REF_NAME"
-    - ssh "$SERVER_USER@$SERVER_IP" "bash /opt/haukivaluation/deploy.sh"
-    - echo "Deploying branch $CI_COMMIT_REF_NAME to server successful"
+    - ssh "$SERVER_USER@$SERVER_IP" "ls /opt"
+   # - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin"
+    #- ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git checkout $CI_COMMIT_REF_NAME"
+    #- ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git pull origin $CI_COMMIT_REF_NAME"
+   # - ssh "$SERVER_USER@$SERVER_IP" "bash /opt/haukivaluation/deploy.sh"
+   # - echo "Deploying branch $CI_COMMIT_REF_NAME to server successful"
