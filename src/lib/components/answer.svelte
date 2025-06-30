@@ -1,13 +1,15 @@
 <script lang="ts">
   import Button from './button.svelte';
+  
   export let onRate: (rating: 'nützlich' | 'unzureichend') => void;
+  export let currentRating: 'nützlich' | 'unzureichend' | undefined;
 </script>
 
 <div class="answer">
   <p class="text"><slot /></p>
   <div class="btn-group">
-    <Button label="nützlich" variant="primary" on:click={() => onRate('nützlich')} />
-    <Button label="unzureichend" variant="secondary" on:click={() => onRate('unzureichend')} />
+    <Button label="nützlich" variant={currentRating === 'nützlich' ? 'primary' : 'disabled'} on:click={() => onRate('nützlich')} />
+    <Button label="unzureichend" variant={currentRating === 'unzureichend' ? 'secondary' : 'disabled'} on:click={() => onRate('unzureichend')} />
   </div>
 </div>
 

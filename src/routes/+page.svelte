@@ -1,47 +1,34 @@
 <script lang="ts">
   import QuestionBox from '$lib/components/questionBox.svelte';
-  import Question    from '$lib/components/question.svelte';
-  import Answer      from '$lib/components/answer.svelte';
+  import Question from '$lib/components/question.svelte';
+  import Answer from '$lib/components/answer.svelte';
+  import type { PageData } from './$types';
 
-  function rate(rating: 'nützlich' | 'unzureichend') {
-    console.log(rating);
+  export let data: PageData;
+
+  let ratings: Record<string, 'nützlich' | 'unzureichend'> = {};
+
+  function sendData(rating: 'nützlich' | 'unzureichend', answerId: string) {
+    ratings[answerId] = rating;
+    console.log(`Antwort-ID: ${answerId} → Bewertung: ${rating}`);
   }
 </script>
 
 <main class="container">
-  <QuestionBox>
-    <Question slot="question" id={1}>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sequi vel corporis iusto culpa architecto nemo laboriosam voluptatum explicabo labore enim.
-    </Question>
-    <div slot="answers">
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-    </div>
-  </QuestionBox>
-
-  <QuestionBox>
-    <Question slot="question" id={2}>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sequi vel corporis iusto culpa architecto nemo laboriosam voluptatum explicabo labore enim.
-    </Question>
-    <div slot="answers">
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-      <Answer onRate={rate}>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum reiciendis reprehenderit magni provident omnis voluptas inventore deserunt voluptate natus asperiores similique, fugit consequuntur unde, doloremque placeat in nam aut? Dicta maiores itaque, officiis dignissimos id sequi laudantium? Voluptatem, repellat aliquid!
-      </Answer>
-    </div>
-  </QuestionBox>
+  {#each data.questions as question}
+    <QuestionBox>
+      <Question slot="question" id={question.id}>
+        {question.question}
+      </Question>
+      <div slot="answers">
+        {#each question.answers as answer, index}
+          <Answer onRate={(rating) => sendData(rating, `${question.id}-${index}`)} currentRating={ratings[`${question.id}-${index}`]}>
+            {answer}
+          </Answer>
+        {/each}
+      </div>
+    </QuestionBox>
+  {/each}
 </main>
 
 <style>

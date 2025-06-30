@@ -1,3 +1,7 @@
+<script lang="ts">
+  import '../app.css';
+</script>
+
 <header class="header">
   <h1>HauKIvaluation</h1>
 </header>
