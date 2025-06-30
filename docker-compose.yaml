@@ -11,6 +11,8 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - ORIGIN=https://sp23.imn.htwk-leipzig.de/validation
+      - XFF_DEPTH=2
     healthcheck:
       test: ["CMD", "curl", "--silent", "--fail", "http://localhost:3000"]
       interval: 30s
