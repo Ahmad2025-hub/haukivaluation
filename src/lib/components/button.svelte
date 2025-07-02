@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
-  
-  export let label: string;
-  export let variant: 'primary' | 'secondary' | 'disabled' = 'primary';
-
-  const dispatch = createEventDispatcher();
+  let { label, variant = 'primary', onClick } = $props<{
+      label: string;
+      variant?: 'primary' | 'secondary' | 'disabled';
+      onClick?: () => void;
+    }>();
 </script>
 
-<button class="btn {variant}" on:click={() => dispatch('click')}>
+<button class="btn {variant}" onclick={onClick}>
   {label}
 </button>
