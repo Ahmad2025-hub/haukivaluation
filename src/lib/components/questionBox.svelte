@@ -1,4 +1,8 @@
+<script lang="ts">
+let { question, answers } = $props();
+</script>
+
 <div class="box">
-  <slot name="question" />
-  <slot name="answers" />
+  {@render question()}
+  {@render answers()}
 </div>
