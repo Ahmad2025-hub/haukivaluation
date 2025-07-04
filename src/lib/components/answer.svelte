@@ -1,15 +1,30 @@
 <script lang="ts">
   import Button from './button.svelte';
-  
-  export let onRate: (rating: 'nützlich' | 'unzureichend') => void;
-  export let currentRating: 'nützlich' | 'unzureichend' | undefined;
+
+  let { 
+    text,
+    currentRating,
+    onRate
+  } = $props<{
+    text: string;
+    currentRating?: 'nützlich' | 'unzureichend';
+    onRate: (r: 'nützlich' | 'unzureichend') => void;
+  }>();
 </script>
 
 <div class="answer">
-  <p class="text"><slot /></p>
+  <p class="text">{text}</p>
   <div class="btn-group">
-    <Button label="nützlich" variant={currentRating === 'nützlich' ? 'primary' : 'disabled'} on:click={() => onRate('nützlich')} />
-    <Button label="unzureichend" variant={currentRating === 'unzureichend' ? 'secondary' : 'disabled'} on:click={() => onRate('unzureichend')} />
+    <Button
+      label="nützlich"
+      variant={currentRating === 'nützlich' ? 'primary' : 'disabled'}
+      onClick={() => onRate('nützlich')}
+    />
+    <Button
+      label="unzureichend"
+      variant={currentRating === 'unzureichend' ? 'secondary' : 'disabled'}
+      onClick={() => onRate('unzureichend')}
+    />
   </div>
 </div>
 
@@ -19,13 +34,15 @@
     padding: 1rem;
     border-radius: 6px;
     margin-bottom: 1.5rem;
-    text-align: center;
     background: #fff;
+    text-align: center;
   }
+
   .text {
-    margin: 0 0 1rem;
+    margin-bottom: 1rem;
     line-height: 1.5;
   }
+
   .btn-group {
     display: inline-flex;
     gap: 0.5rem;

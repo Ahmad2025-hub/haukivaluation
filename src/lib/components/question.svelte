@@ -1,10 +1,11 @@
 <script lang="ts">
-  export let id: number;
+  let { id, content } = $props<{
+    id: number;
+    content: string;
+  }>();
 </script>
 
-<h3 class="question">
-  Frage {id}: <slot />
-</h3>
+<h3 class="question">Frage {id}: {content}</h3>
 
 <style>
   .question {
