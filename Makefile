@@ -15,7 +15,7 @@ SERVICE_NAME=sveltekit
 #For first-time use or after update on Dockerfile, Dependencies, etc
 startAndBuildDev:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d --build
-#For everyday workflow, if only code in .svelte, .css, etc was changed	
+#For everyday workflow, if only code in .svelte, .css, etc was changed
 devUp:
 	$(COMPOSE) -f $(COMPOSE_FILE) up -d
 
