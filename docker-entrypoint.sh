@@ -1,4 +1,4 @@
-# docker-entrypoint.sh
+
 REAL_HOSTNAME=$(hostname -f 2>/dev/null || hostname)
 SHORT_HOSTNAME=$(hostname -s 2>/dev/null || hostname)
 
