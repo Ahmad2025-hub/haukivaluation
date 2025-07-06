@@ -180,3 +180,33 @@ docker stats haukivaluation-prod
 * Production containers run as non-root user (`sveltekit`)
 * Minimal production images with only required dependencies
 * Health checks for early detection of application issues
+
+=== Environment Configuration 
+
+The application automatically loads server-specific configuration based on hostname.
+
+==== Setup
+
+*1. Check your server hostname:*
+[source,bash]
+----
+hostname -f
+----
+
+*2. Create environment file for your hostname:*
+[source,bash]
+----
+nano .env.web01
+PUBLIC_BASE_PATH=/evaluation
+ORIGIN=<URL> https://sp23.imn.htwk-leipzig.de
+PUBLIC_API_URL=https://sp23.imn.htwk-leipzig.de/evaluation/api
+----
+
+*3. Deploy and verify:*
+[source,bash]
+----
+docker-compose -f docker-compose.yaml up --build -d
+docker logs haukivaluation-prod
+----
+
+Expected log output: `Found .env.web01` and loaded configuration.
