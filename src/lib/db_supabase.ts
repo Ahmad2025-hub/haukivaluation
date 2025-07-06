@@ -1,4 +1,4 @@
-import { supabase } from './database.ts';
+import { supabase } from '../db/database';
 
 //Testing connection to the Supabase database by attempting to fetch one row from the 'user' table
 async function testHaukibaseConnection() {
