@@ -5,7 +5,6 @@
 
   import { data as data } from '$lib/page.ts';
 
-  // Für jede Antwort insgesamt ein Bewertungseintrag
   const ratings = $state(Array(data.length).fill(null).map(() => Array(3).fill(null)));
 
   function sendData() {
