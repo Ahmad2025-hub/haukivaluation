@@ -1,42 +1,16 @@
-<script lang="ts">
-  let { label, variant = 'primary', onClick } = $props<{
-    label: string;
-    variant?: 'primary' | 'secondary' | 'disabled';
-    onClick?: () => void;
-  }>();
+<script>
+  let { label, color, selected, onClick } = $props();
 </script>
 
 <button
-  class="btn {variant}"
-  disabled={variant === 'disabled'}
-  on:click={onClick}
+  onclick={onClick}
+  class="px-4 py-2 rounded transition text-white"
+  class:bg-gray-400={selected !== label}
+  class:text-gray-800={selected !== label}
+  class:hover:green-500={selected !== label && color === 'green'}
+  class:hover:red-500={selected !== label && color === 'red'}
+  class:bg-green-600={selected === label && color === 'green'}
+  class:bg-red-600={selected === label && color === 'red'}
 >
   {label}
 </button>
-
-<style>
-  .btn {
-    padding: 0.4rem 0.8rem;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-
-  .btn.primary {
-    background-color: #10b981;
-    color: white;
-  }
-
-  .btn.secondary {
-    background-color: #ef4444;
-    color: white;
-  }
-
-  .btn.disabled {
-    background-color: #e5e7eb;
-    color: #9ca3af;
-    cursor: default;
-    opacity: 0.6;
-  }
-</style>

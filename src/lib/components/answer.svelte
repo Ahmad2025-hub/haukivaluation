@@ -1,50 +1,29 @@
-<script lang="ts">
-  import Button from './button.svelte';
+<script>
+  import Button from '$lib/components/button.svelte';
 
-  let { 
-    text,
-    currentRating,
-    onRate
-  } = $props<{
-    text: string;
-    currentRating?: 'nützlich' | 'unzureichend';
-    onRate: (r: 'nützlich' | 'unzureichend') => void;
-  }>();
+  let { index, answer, rating } = $props();
+
+  function select(choice) {
+    rating[index] = choice;
+  }
 </script>
 
-<div class="answer">
-  <p class="text">{text}</p>
-  <div class="btn-group">
+<div class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-xl">
+  <p class="mb-4 text-center">{answer}</p>
+
+  <div class="flex space-x-4">
     <Button
-      label="nützlich"
-      variant={currentRating === 'nützlich' ? 'primary' : 'disabled'}
-      onClick={() => onRate('nützlich')}
+      label="Nützlich"
+      color="green"
+      selected={rating[index]}
+      onClick={() => select("Nützlich")}
     />
+
     <Button
-      label="unzureichend"
-      variant={currentRating === 'unzureichend' ? 'secondary' : 'disabled'}
-      onClick={() => onRate('unzureichend')}
+      label="Unzureichend"
+      color="red"
+      selected={rating[index]}
+      onClick={() => select("Unzureichend")}
     />
   </div>
 </div>
-
-<style>
-  .answer {
-    border: 1px solid #e5e7eb;
-    padding: 1rem;
-    border-radius: 6px;
-    margin-bottom: 1.5rem;
-    background: #fff;
-    text-align: center;
-  }
-
-  .text {
-    margin-bottom: 1rem;
-    line-height: 1.5;
-  }
-
-  .btn-group {
-    display: inline-flex;
-    gap: 0.5rem;
-  }
-</style>
