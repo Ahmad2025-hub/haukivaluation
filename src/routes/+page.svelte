@@ -3,7 +3,7 @@
   import Submit from '$lib/components/submit.svelte';
   import Question from '$lib/components/question.svelte';
 
-  import { data as data } from '$lib/page.ts';
+  import { data as data } from '$lib/page';
 
   const ratings = $state(Array(data.length).fill(null).map(() => Array(3).fill(null)));
 
