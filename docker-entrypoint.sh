@@ -1,11 +1,21 @@
+#!/bin/sh
+set -x
 
-REAL_HOSTNAME=$(hostname -f 2>/dev/null || hostname)
-SHORT_HOSTNAME=$(hostname -s 2>/dev/null || hostname)
+if [ -f "/host/etc/hostname" ]; then
+    SERVER_HOSTNAME=$(cat /host/etc/hostname | tr -d '\n')
+    echo "Server: $SERVER_HOSTNAME"
+else
 
-if [ -f ".env.${REAL_HOSTNAME}" ]; then
-    cp ".env.${REAL_HOSTNAME}" .env
-elif [ -f ".env.${SHORT_HOSTNAME}" ]; then
-    cp ".env.${SHORT_HOSTNAME}" .env
+    SERVER_HOSTNAME="development"
+    echo "Development"
+fi
+
+if [ -f ".env.${SERVER_HOSTNAME}" ]; then
+    cp ".env.${SERVER_HOSTNAME}" .env
+    echo "Using .env.${SERVER_HOSTNAME}"
+else
+    echo ".env.${SERVER_HOSTNAME} not found!"
+    exit 1
 fi
 
 exec "$@"
