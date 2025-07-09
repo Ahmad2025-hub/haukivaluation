@@ -8,6 +8,8 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
+    volumes:
+      - /etc/hostname:/host/etc/hostname:ro 
     environment:
       - NODE_ENV=production
       - PORT=3000
