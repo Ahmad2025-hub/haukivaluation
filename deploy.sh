@@ -7,7 +7,7 @@ else
   dockerbin="${DOCKER_BIN}"
 fi
 
-cd /opt/haukivaluation
+cd "/opt/haukivaluation"
 
 echo "Bereinige alte Container..."
 $dockerbin compose down || true
@@ -37,7 +37,7 @@ fi
 for i in {1..30}; do
     status=$($dockerbin inspect --format="{{.State.Health.Status}}" "$HAUKIVALUATION_CONTAINER" 2>/dev/null || echo "none")
     echo "Healthcheck-Status: $status"
-    
+
     if [ "$status" = "healthy" ]; then
         echo "Backend ist healthy"
         break
