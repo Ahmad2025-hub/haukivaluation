@@ -1,13 +1,13 @@
 import { env } from '$env/dynamic/private';
-import { Supabase } from '$lib/db/supabase';
+import { SupabaseDatastore } from '$lib/db/supabase_datastore';
 import type { Handle, ServerInit } from '@sveltejs/kit';
 
 export const init: ServerInit = async () => {
-	Supabase.connect(env.SUPABASE_URL ?? '', env.SUPABASE_ANON_KEY ?? '');
+	SupabaseDatastore.connect(env.SUPABASE_URL ?? '', env.SUPABASE_ANON_KEY ?? '');
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
-	event.locals.supabase = Supabase.getInstance();
+	event.locals.datastore = new SupabaseDatastore();
 
 	const response = await resolve(event);
 
