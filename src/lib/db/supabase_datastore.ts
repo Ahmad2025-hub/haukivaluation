@@ -132,13 +132,12 @@ export class SupabaseDatastore implements Datastore {
 
   }
 
-
   async submit_rating(
     username: string,
     question: Question,
     answer: Answer,
     score: number
-  ): Promise<void> {/*
+  ): Promise<void> {
     // Validierung der Eingabeparameter
     if (!username || !question || !answer || score === undefined || score === null) {
       throw new Error('All parameters (username, question, answer, score) are required');
@@ -149,7 +148,7 @@ export class SupabaseDatastore implements Datastore {
     }
 
     // Benutzer-ID abrufen
-    const { data: user, error: userError } = await supabase
+    const { data: user, error: userError } = await SupabaseDatastore.getInstance()
       .from('"User"')
       .select('cuid2')
       .eq('user_name', username)
@@ -163,7 +162,7 @@ export class SupabaseDatastore implements Datastore {
     }
 
     // Prüfen auf vorhandene Bewertung
-    const { data: existingRating, error: ratingCheckError } = await supabase
+    const { data: existingRating, error: ratingCheckError } = await SupabaseDatastore.getInstance()
       .from('"Rating"')
       .select('cuid2')
       .eq('user_cuid2', user.cuid2)
@@ -178,7 +177,7 @@ export class SupabaseDatastore implements Datastore {
     }
 
     // Neue Bewertung speichern
-    const { error: insertError } = await supabase
+    const { error: insertError } = await SupabaseDatastore.getInstance()
       .from('"Rating"')
       .insert({
         score: score,
@@ -190,11 +189,5 @@ export class SupabaseDatastore implements Datastore {
     if (insertError) {
       throw new Error(`Rating submission failed: ${insertError.message}`);
     }
-
-    console.log(`Rating submitted successfully: 
-      User: ${username} (${user.cuid2})
-      Question: ${question.id}
-      Answer: ${answer.id}
-      Score: ${score}`);
-  */}
+  }
 }
