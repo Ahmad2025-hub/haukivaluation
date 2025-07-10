@@ -8,7 +8,7 @@
   }
 </script>
 
-<div class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-xl">
+<div class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-2xl">
   <p class="mb-4 text-center">{answer}</p>
 
   <div class="flex space-x-4">

@@ -5,10 +5,13 @@
 
   import { data as data } from '$lib/page';
 
-  const ratings = $state(Array(data.length).fill(null).map(() => Array(3).fill(null)));
+  const ratings = $state(
+    data.map(item => Array(item.answers.length).fill(null))
+  );
 
   function sendData() {
     console.log("Bewertungen:", ratings);
+    alert("Danke für die Bewertung!");
   }
 </script>
 
@@ -16,7 +19,7 @@
   <h1 class="text-3xl font-bold mb-10 text-center">HauKIvaluation</h1>
 
   {#each data as item, questionIndex}
-    <div class="box mb-8 w-full max-w-3xl p-6 border rounded-xl shadow-md bg-gray-50">
+    <div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
       <Question id={item.id} content={item.question} />
 
       {#each item.answers as answerText, answerIndex}

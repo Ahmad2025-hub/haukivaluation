@@ -4,8 +4,7 @@ export const data = [
     question: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Maxime, tempore.',
     answers: [
       'Quis architecto illo omnis.',
-      'Repellendus officia vitae repudiandae vero delectus?',
-      'Lorem, ipsum dolor sit amet consectetur adipisicing elit.'
+      'Repellendus officia vitae repudiandae vero delectus?'
     ]
   },
   {
@@ -14,6 +13,7 @@ export const data = [
     answers: [
       'Sed ut perspiciatis unde omnis iste natus error sit voluptatem.',
       'Nemo enim ipsam voluptatem quia voluptas.',
+      'Lorem, ipsum dolor sit amet consectetur adipisicing elit.',
       'Neque porro quisquam est, qui dolorem ipsum quia dolor.'
     ]
   },
