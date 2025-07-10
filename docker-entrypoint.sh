@@ -5,9 +5,8 @@ if [ -f "/host/etc/hostname" ]; then
     SERVER_HOSTNAME=$(cat /host/etc/hostname | tr -d '\n')
     echo "Server: $SERVER_HOSTNAME"
 else
-
-    SERVER_HOSTNAME="development"
-    echo "Development"
+    SERVER_HOSTNAME="debuerreotype"
+    echo "debuerreotype"
 fi
 
 if [ -f ".env.${SERVER_HOSTNAME}" ]; then

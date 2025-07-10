@@ -222,7 +222,7 @@ EOF
 *3. For local development (Mac/Windows):*
 [source,bash]
 ----
-cat > .env.development << EOF
+cat > .env.debuerreotype << EOF
 PUBLIC_BASE_PATH=/evaluation
 ORIGIN=http://localhost:3000
 PUBLIC_API_URL=http://localhost:3000/evaluation/api
