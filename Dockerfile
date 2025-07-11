@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci
+RUN npm ci --silent
 
 ENV PUBLIC_BASE_PATH=/evaluation
 
