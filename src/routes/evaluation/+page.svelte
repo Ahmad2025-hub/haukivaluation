@@ -2,7 +2,7 @@
   import Answer from '$lib/components/answer.svelte';
   import Submit from '$lib/components/submit.svelte';
   import Question from '$lib/components/question.svelte';
-
+  import { goto } from '$app/navigation';
   import { data as data } from '$lib/page';
 
   const ratings = $state(
@@ -10,8 +10,8 @@
   );
 
   function sendData() {
-    console.log("Bewertungen:", ratings);
-    alert("Danke für die Bewertung!");
+    alert('Danke für die Bewertung!');
+    goto('/ratings');
   }
 </script>
 
