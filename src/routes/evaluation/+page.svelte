@@ -1,13 +1,16 @@
-<script>
+<script lang="ts">
+  import { browser } from '$app/environment';
+  import { data } from '$lib/page';
+  import Question from '$lib/components/question.svelte';
   import Answer from '$lib/components/answer.svelte';
   import Submit from '$lib/components/submit.svelte';
-  import Question from '$lib/components/question.svelte';
   import { goto } from '$app/navigation';
-  import { data as data } from '$lib/page';
 
-  const ratings = $state(
-    data.map(item => Array(item.answers.length).fill(null))
-  );
+  let name = '';
+
+  if (browser) {
+    name = localStorage.getItem('user_name') || '';
+  }
 
   function sendData() {
     alert('Danke für die Bewertung!');
@@ -25,11 +28,11 @@
       {#each item.answers as answerText, answerIndex}
         <div class="flex justify-center">
           <Answer
-          index={answerIndex}
-          answer={answerText}
-          rating={ratings[questionIndex]}
-          name={name}
-        />
+            index={answerIndex}
+            answer={answerText}
+            name={name}
+            questionIndex={questionIndex}
+          />
         </div>
       {/each}
     </div>
