@@ -6,6 +6,8 @@ COPY package*.json ./
 
 RUN npm ci --silent
 
+RUN npx svelte-kit sync
+
 ENV PUBLIC_BASE_PATH=/evaluation
 
 COPY . .
