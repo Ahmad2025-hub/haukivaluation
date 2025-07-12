@@ -36,5 +36,6 @@ deploy_job:
     - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin"
     - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git checkout $CI_COMMIT_REF_NAME"
     - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin && git reset --hard origin/$CI_COMMIT_REF_NAME"
+    - ssh "$SERVER_USER@$SERVER_IP" "cp /etc/haukivaluation/.env.alpha2.schmiednet.de /opt/haukivaluation/"
     - ssh "$SERVER_USER@$SERVER_IP" "bash /opt/haukivaluation/deploy.sh"
     - echo "Deploying branch $CI_COMMIT_REF_NAME to server successful"
