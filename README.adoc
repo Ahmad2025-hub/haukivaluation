@@ -113,7 +113,7 @@ docker-compose -f docker-compose.dev.yml down
 
 *Restart After Code Changes:*
 
-*No restart needed* 
+*No restart needed*
 
 == Production Environment
 
