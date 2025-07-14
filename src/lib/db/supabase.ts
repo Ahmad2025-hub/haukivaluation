@@ -1,7 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import supabase from '@supabase/supabase-js';
 
-
 export class Supabase {
 	private static instance: supabase.SupabaseClient;
 

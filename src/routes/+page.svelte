@@ -8,11 +8,11 @@
 	import type { PageProps } from './$types';
 
 	let { data: d }: PageProps = $props();
+
 	const ratings = $state(d.questions.map((item) => Array(item.answers.length).fill(null)));
 
 	function sendData() {
 		console.log('Bewertungen:', ratings);
-
 		toast('Bewertung gesendet', {
 			description: 'Danke für dein Feedback!'
 		});

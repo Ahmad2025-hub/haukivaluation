@@ -4,7 +4,7 @@
 
 <button
 	onclick={onClick}
-	class="px-4 py-2 rounded transition text-white"
+	class="px-4 py-2 rounded transition text-white font-medium"
 	class:bg-gray-400={selected !== label}
 	class:text-gray-800={selected !== label}
 	class:hover:green-500={selected !== label && color === 'green'}
