@@ -9,22 +9,22 @@
 </script>
 
 <div
-	class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-2xl"
+	class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-full"
 >
-	<p class="mb-4 text-center">{answer}</p>
+	<p class="mb-4 text-center">{answer.content}</p>
 
 	<div class="flex space-x-4">
 		<Button
 			label="Nützlich"
 			color="green"
-			selected={rating[index]}
+			selected={rating[index] === 'Nützlich'}
 			onClick={() => select('Nützlich')}
 		/>
 
 		<Button
 			label="Unzureichend"
 			color="red"
-			selected={rating[index]}
+			selected={rating[index] === 'Unzureichend'}
 			onClick={() => select('Unzureichend')}
 		/>
 	</div>

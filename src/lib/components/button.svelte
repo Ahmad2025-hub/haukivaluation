@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	let { label, color, selected, onClick } = $props();
 </script>
 
