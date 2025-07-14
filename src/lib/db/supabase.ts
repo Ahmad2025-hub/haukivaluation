@@ -1,7 +1,9 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
+import supabase from '@supabase/supabase-js';
+
 
 export class Supabase {
-	private static instance: SupabaseClient;
+	private static instance: supabase.SupabaseClient;
 
 	public static connect(url: string, key: string) {
 		if (this.instance) return;

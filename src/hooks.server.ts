@@ -3,7 +3,7 @@ import { SupabaseDatastore } from '$lib/db/supabase_datastore';
 import type { Handle, ServerInit } from '@sveltejs/kit';
 
 export const init: ServerInit = async () => {
-	SupabaseDatastore.connect(env.SUPABASE_URL ?? '', env.SUPABASE_ANON_KEY ?? '');
+	SupabaseDatastore.connect(env.SUPABASE_URL ?? 'http://host.docker.internal:8000', env.SUPABASE_ANON_KEY ?? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE');
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

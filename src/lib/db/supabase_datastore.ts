@@ -1,11 +1,10 @@
-import { Question } from '$lib/db/datastore';
-import { Answer } from '$lib/db/datastore';
+import type { Answer, Question } from '$lib/db/datastore';
 import type { Datastore } from '$lib/db/datastore';
 import { Supabase } from '$lib/db/supabase';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import supabase from '@supabase/supabase-js';
 
 export class SupabaseDatastore implements Datastore {
-  private static instance: SupabaseClient | undefined;
+  private static instance: supabase.SupabaseClient | undefined;
 
   public static connect(url: string, key: string) {
     if (this.instance) return;
@@ -27,109 +26,52 @@ export class SupabaseDatastore implements Datastore {
     max_answer_per_question: number
   ): Promise<Question[]> {
     
-    // Benutzer-ID abrufen
-    const { data: user, error: userError } = await SupabaseDatastore.getInstance()
-      .from('"evaluation_user"')
-      .select('cuid2')
-      .eq('user_name', username)
-      .single();
+    try {
+      // supabase-function call
+      const { data, error } = await SupabaseDatastore.getInstance()
+        .rpc('get_questions_for_user', {
+          p_user_name: username,
+          p_max_questions: max_questions,
+          p_max_answers_per_question: max_answer_per_question
+      });
 
-    if (userError || !user) {
-      console.error('Error fetching user:', userError);
-      return [];
-    }
-  
-    const sql = `
-      WITH user_rated AS (
-        SELECT answer_cuid2
-        FROM rating
-        WHERE user_cuid2 = $1
-      ),
-      unrated AS (
-        SELECT
-          q.cuid2 AS question_cuid2,
-          q.content AS question_text,
-          a.cuid2 AS answer_cuid2,
-          a.content AS answer_text,
-          ROW_NUMBER() OVER (
-            PARTITION BY q.cuid2
-            ORDER BY a.created_at
-          ) AS answer_rank
-        FROM question q
-        JOIN answer a ON a.question_cuid2 = q.cuid2
-        LEFT JOIN user_rated ur ON ur.answer_cuid2 = a.cuid2
-        WHERE ur.answer_cuid2 IS NULL
-      ),
-      limited_answers AS (
-        SELECT *
-        FROM unrated
-        WHERE answer_rank <= $2
-      ),
-      questions_ranked AS (
-        SELECT
-          question_cuid2,
-          question_text,
-          ROW_NUMBER() OVER (ORDER BY question_cuid2) AS question_rank
-        FROM limited_answers
-        GROUP BY question_cuid2, question_text
-      ),
-      limited_questions AS (
-        SELECT question_cuid2, question_text
-        FROM questions_ranked
-        WHERE question_rank <= $3
-      )
-      SELECT
-        lq.question_cuid2,
-        lq.question_text,
-        la.answer_cuid2,
-        la.answer_text
-      FROM limited_questions lq
-      JOIN limited_answers la ON la.question_cuid2 = lq.question_cuid2
-      ORDER BY lq.question_cuid2, la.answer_rank;
-    `;
-
-    const { data, error } = await SupabaseDatastore.getInstance().rpc('execute_sql', {
-      sql: sql,
-      params: [user.cuid2, max_answer_per_question, max_questions]
-    });
-
-    if (error) {
-      console.error('Error executing SQL:', error);
-      return [];
-    }
-
-    const questionsMap = new Map<string, {
-      id: string;
-      content: string;
-      answers: Answer[];
-    }>();
-
-    // Daten gruppieren nach question_cuid2
-    data.forEach((row: any) => {
-      const questionId = row.question_cuid2;
-      const questionText = row.question_text;
-      const answerId = row.answer_cuid2;
-      const answerText = row.answer_text;
-
-      if (!questionsMap.has(questionId)) {
-        questionsMap.set(questionId, {
-          id: questionId,
-          content: questionText,
-          answers: []
-        });
+      if (error) {
+        console.error('Error executing get_questions_for_user:', error);
+        return [];
       }
 
-      const question = questionsMap.get(questionId)!;
-      question.answers.push(new Answer(answerId, answerText));
-    });
+      if (!data || data.length === 0) {
+        return [];
+      }
 
-    // Map in Question[] Array umwandeln
-    const questions = Array.from(questionsMap.values()).map(
-      q => new Question(q.id, q.content, q.answers)
-    );
+      // group data in question_cuid2
+      const questionsMap = new Map<string, Question>();
 
-    return questions;
+      data.forEach((row: any) => {
+        const questionId = row.question_cuid2;
+        const questionText = row.question_text;
+        const answerId = row.answer_cuid2;
+        const answerText = row.answer_text;
 
+        if (!questionsMap.has(questionId)) {
+          questionsMap.set(questionId, {
+            cuid2: questionId,
+            content: questionText,
+            answers: []
+          });
+        }
+
+        const question = questionsMap.get(questionId)!;
+        question.answers.push( { cuid2: answerId, content: answerText } );
+      });
+
+      // change Map in Question[] Array
+      return Array.from(questionsMap.values());
+
+    } catch (error) {
+      console.error('Error in get_questions:', error);
+      return [];
+    }
   }
 
   async submit_rating(
@@ -138,7 +80,7 @@ export class SupabaseDatastore implements Datastore {
     answer: Answer,
     score: number
   ): Promise<void> {
-    // Validierung der Eingabeparameter
+    // validation of parameters
     if (!username || !question || !answer || score === undefined || score === null) {
       throw new Error('All parameters (username, question, answer, score) are required');
     }
@@ -147,7 +89,7 @@ export class SupabaseDatastore implements Datastore {
       throw new Error('Rating score must be an integer between 1 and 5');
     }
 
-    // Benutzer-ID abrufen
+    // fetch userID
     const { data: user, error: userError } = await SupabaseDatastore.getInstance()
       .from('"User"')
       .select('cuid2')
@@ -161,29 +103,29 @@ export class SupabaseDatastore implements Datastore {
       throw new Error(`User not found: ${username}`);
     }
 
-    // Prüfen auf vorhandene Bewertung
+    // test for existing rating
     const { data: existingRating, error: ratingCheckError } = await SupabaseDatastore.getInstance()
       .from('"Rating"')
       .select('cuid2')
       .eq('user_cuid2', user.cuid2)
-      .eq('answer_cuid2', answer.id)
+      .eq('answer_cuid2', answer.cuid2)
       .maybeSingle();
 
     if (ratingCheckError) {
       throw new Error(`Rating check failed: ${ratingCheckError.message}`);
     }
     if (existingRating) {
-      throw new Error(`User ${username} has already rated answer ${answer.id}`);
+      throw new Error(`User ${username} has already rated answer ${answer.cuid2}`);
     }
 
-    // Neue Bewertung speichern
+    // safe new rating
     const { error: insertError } = await SupabaseDatastore.getInstance()
       .from('"Rating"')
       .insert({
         score: score,
         user_cuid2: user.cuid2,
-        answer_cuid2: answer.id,
-        question_cuid2: question.id
+        answer_cuid2: answer.cuid2,
+        question_cuid2: question.cuid2
       });
 
     if (insertError) {

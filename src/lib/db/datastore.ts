@@ -1,16 +1,12 @@
-export class Question {
-  constructor(
-    public id: string,
-    public content: string,
-    public answers: Answer[]
-  ) {}
+export type Question = {
+  cuid2: string,
+  content: string,
+  answers: Answer[]
 }
 
-export class Answer {
-  constructor(
-    public id: string,
-    public content: string
-  ) {}
+export type Answer = {
+    cuid2: string,
+    content: string
 }
 
 export interface Datastore {
