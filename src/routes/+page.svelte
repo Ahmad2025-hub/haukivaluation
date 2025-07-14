@@ -1,8 +1,9 @@
-<script>
+<script lang="ts">
   import Answer from '$lib/components/answer.svelte';
   import Submit from '$lib/components/submit.svelte';
   import Question from '$lib/components/question.svelte';
 
+  import { toast } from "svelte-sonner";
   import { data as data } from '$lib/page';
 
   const ratings = $state(
@@ -11,7 +12,17 @@
 
   function sendData() {
     console.log("Bewertungen:", ratings);
-    alert("Danke für die Bewertung!");
+
+    toast('Bewertung gesendet', {
+      description: 'Danke für dein Feedback!',
+      action: {
+        label: 'Rückgängig',
+        onClick: () => {
+          console.log('Bewertung zurückgenommen');
+          // evtl. ratings resetten oder andere Rückgängig-Logik
+        }
+      }
+    });
   }
 </script>
 
@@ -24,11 +35,11 @@
 
       {#each item.answers as answerText, answerIndex}
         <div class="flex justify-center">
-            <Answer
+          <Answer
             index={answerIndex}
             answer={answerText}
             rating={ratings[questionIndex]}
-            />
+          />
         </div>
       {/each}
     </div>
