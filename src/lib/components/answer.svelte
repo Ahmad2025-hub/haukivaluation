@@ -1,7 +1,11 @@
 <script lang="ts">
 	import Button from '$lib/components/button.svelte';
 
-	let { index, answer, rating } = $props();
+	let {
+		index,
+		answer,
+		rating
+	}: { index: number; answer: { content: string }; rating: (string | null)[] } = $props();
 
 	function select(choice: string) {
 		rating[index] = choice;

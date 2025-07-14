@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { id, content } = $props();
+	let { content }: { content: string } = $props();
 </script>
 
-<h3 class="text-xl font-bold mb-10 text-center">Frage {id}: {content}</h3>
+<h3 class="text-xl font-bold mb-10 text-center">Frage: {content}</h3>

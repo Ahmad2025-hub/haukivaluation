@@ -1,4 +1,4 @@
-<script lang='ts'>
+<script lang="ts">
 	import Answer from '$lib/components/answer.svelte';
 	import Submit from '$lib/components/submit.svelte';
 	import Question from '$lib/components/question.svelte';
@@ -8,9 +8,7 @@
 	import type { PageProps } from './$types';
 
 	let { data: d }: PageProps = $props();
-	const ratings = $state( 
-		d.questions.map(item => Array(item.answers.length).fill(null))
-	);
+	const ratings = $state(d.questions.map((item) => Array(item.answers.length).fill(null)));
 
 	function sendData() {
 		console.log('Bewertungen:', ratings);
@@ -25,8 +23,8 @@
 	<h1 class="text-3xl font-bold mb-10 text-center">HauKIvaluation</h1>
 
 	{#each d.questions as item, questionIndex}
-	<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
-		<Question id={item.cuid2} content={item.content} />
+		<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
+			<Question content={item.content} />
 
 			{#each item.answers as answerText, answerIndex}
 				<div class="flex justify-center">
