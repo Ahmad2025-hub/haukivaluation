@@ -29,5 +29,5 @@ export interface Datastore {
 		max_answer_per_question: number
 	): Promise<Question[]>;
 
-	submit_rating(username: string, question: Question, answer: Answer, score: number): Promise<void>;
+	submit_rating(username: string, answer_cuid2: Answer['cuid2'], score: RatingValue): Promise<void>;
 }

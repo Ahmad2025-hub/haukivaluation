@@ -1,6 +1,7 @@
-import type { Answer, Question } from '$lib/db/datastore';
+import type { Answer, Question, RatingValue } from '$lib/db/datastore';
 import type { Datastore } from '$lib/db/datastore';
 import { Supabase } from '$lib/db/supabase';
+import { createId } from '@paralleldrive/cuid2';
 import supabase from '@supabase/supabase-js';
 
 export class SupabaseDatastore implements Datastore {
@@ -73,16 +74,15 @@ export class SupabaseDatastore implements Datastore {
 
 	async submit_rating(
 		username: string,
-		question: Question,
-		answer: Answer,
-		score: number
+		answer_cuid2: Answer['cuid2'],
+		score: RatingValue
 	): Promise<void> {
 		// validation of parameters
-		if (!username || !question || !answer || score === undefined || score === null) {
-			throw new Error('All parameters (username, question, answer, score) are required');
+		if (!username || !answer_cuid2 || score === undefined || score === null) {
+			throw new Error('All parameters (username, answer, score) are required');
 		}
 
-		if (score < 1 || score > 5) {
+		if (!(score === -1 || score === 11)) {
 			throw new Error('Rating score must be an integer between 1 and 5');
 		}
 
@@ -105,22 +105,22 @@ export class SupabaseDatastore implements Datastore {
 			.from('rating')
 			.select('cuid2')
 			.eq('user_cuid2', user.cuid2)
-			.eq('answer_cuid2', answer.cuid2)
+			.eq('answer_cuid2', answer_cuid2)
 			.maybeSingle();
 
 		if (ratingCheckError) {
 			throw new Error(`Rating check failed: ${ratingCheckError.message}`);
 		}
 		if (existingRating) {
-			throw new Error(`User ${username} has already rated answer ${answer.cuid2}`);
+			throw new Error(`User ${username} has already rated answer ${answer_cuid2}`);
 		}
 
 		// safe new rating
 		const { error: insertError } = await SupabaseDatastore.getInstance().from('rating').insert({
-			score: score,
+			score,
+			cuid2: createId(),
 			user_cuid2: user.cuid2,
-			answer_cuid2: answer.cuid2,
-			question_cuid2: question.cuid2
+			answer_cuid2: answer_cuid2
 		});
 
 		if (insertError) {
