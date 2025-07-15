@@ -39,7 +39,7 @@ USER sveltekit
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
- CMD curl --silent --fail http://localhost:3000/evaluation || exit 1
+CMD curl --silent --fail http://localhost:3000/evaluation || exit 1
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["node", "build"]
