@@ -123,9 +123,12 @@ docker-compose -f docker-compose.dev.yml down
 
 [source,bash]
 ----
-docker-compose -f docker-compose.yaml up --build -d
-
 docker-compose -f docker-compose.yaml up --build
+----
+
+[source,bash]
+----
+docker-compose -f docker-compose.yaml up --build -d
 ----
 
 === Production Features
@@ -136,13 +139,16 @@ docker-compose -f docker-compose.yaml up --build
 
 === Production Access
 
-*Application URL*: http://localhost:3000
+*Application URLs:*
+
+* *Local Development*: http://localhost:3000/evaluation
+* *Production Server*: https://sp23.imn.htwk-leipzig.de/evaluation
 
 === Stop Production Services
 
 [source,bash]
 ----
-docker-compose -f docker-compose.yaml down
+docker-compose down
 ----
 
 === Production Monitoring
@@ -152,10 +158,21 @@ docker-compose -f docker-compose.yaml down
 [source,bash]
 ----
 docker ps
+----
 
+[source,bash]
+----
 docker logs haukivaluation-prod
+----
 
+[source,bash]
+----
 docker stats haukivaluation-prod
+----
+
+[source,bash]
+----
+docker logs -f haukivaluation-prod
 ----
 
 == Architecture Notes
@@ -171,3 +188,92 @@ docker stats haukivaluation-prod
 * Production containers run as non-root user (`sveltekit`)
 * Minimal production images with only required dependencies
 * Health checks for early detection of application issues
+
+=== Environment Configuration
+
+The application automatically detects the server environment and loads the appropriate configuration based on the server hostname.
+
+==== How It Works
+
+. *Container starts* and checks if running on Linux server or development environment
+. *Hostname detection*: Reads `/host/etc/hostname` (Linux) or defaults to "development" (Mac/Windows)
+. *Configuration loading*: Searches for hostname-specific `.env` file
+. *Validation*: Container exits with error if no matching configuration is found
+
+==== Setup for Production
+
+*1. Check your server hostname:*
+[source,bash]
+----
+hostname -f
+# Example output: sp23.imn.htwk-leipzig.de
+----
+
+*2. Create environment file for your server hostname:*
+[source,bash]
+----
+cat > .env.sp23.imn.htwk-leipzig.de << EOF
+PUBLIC_BASE_PATH=/evaluation
+ORIGIN=https://sp23.imn.htwk-leipzig.de
+PUBLIC_API_URL=https://sp23.imn.htwk-leipzig.de/evaluation/api
+EOF
+----
+
+*3. For local development (Mac/Windows):*
+[source,bash]
+----
+cat > .env.debuerreotype << EOF
+PUBLIC_BASE_PATH=/evaluation
+ORIGIN=http://localhost:3000
+PUBLIC_API_URL=http://localhost:3000/evaluation/api
+EOF
+----
+
+*4. Deploy to production:*
+[source,bash]
+----
+docker-compose up --build -d
+----
+
+*5. Verify deployment:*
+[source,bash]
+----
+docker logs haukivaluation-prod
+----
+
+==== Troubleshooting
+
+*Container fails to start:*
+
+[source,bash]
+----
+ls -la .env.*
+
+docker logs haukivaluation-prod
+----
+
+*Configuration not loading correctly:*
+
+[source,bash]
+----
+docker logs haukivaluation-prod | grep "hostname"
+
+docker exec -it haukivaluation-prod hostname -f
+----
+
+*Health check failures:*
+
+[source,bash]
+----
+curl http://localhost:3000/evaluation
+----
+
+[source,bash]
+----
+docker inspect haukivaluation-prod | grep Health -A 10
+----
+
+==== Supported Environments
+
+* *Development*: Mac, Windows (Docker Desktop)
+* *Production*: Linux servers with Docker and Docker Compose
