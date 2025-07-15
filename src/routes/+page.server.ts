@@ -1,4 +1,4 @@
-import { fail, type Actions } from '@sveltejs/kit';
+import { fail, redirect, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { Answer, RatingValue } from '$lib/db/datastore';
 
@@ -18,8 +18,9 @@ export const actions = {
 			const ratings = JSON.parse(formEntry) as [Answer['cuid2'], RatingValue][];
 			for (const [answer_cuid2, rating] of ratings) {
 				// TODO: use username provided by user, use 'test_user' for now
-				locals.datastore.submit_rating('test_user', answer_cuid2, rating);
+				await locals.datastore.submit_rating('test_user', answer_cuid2, rating);
 			}
+			redirect(303, '/');
 		} else {
 			fail(400);
 		}
