@@ -12,3 +12,11 @@ services:
       - .:/app
       - /app/node_modules
     command: npm run dev -- --host
+    networks:
+      - haukinet
+
+networks:
+  haukinet:
+    name: haukinet
+    external: true
+    driver: bridge
