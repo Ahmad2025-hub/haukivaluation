@@ -9,6 +9,19 @@ export type Answer = {
 	content: string;
 };
 
+export const Rating = {
+	NotUseful: -1,
+	Useful: 11
+} as const;
+
+export type RatingKey = keyof typeof Rating;
+export type RatingValue = (typeof Rating)[RatingKey];
+
+export const RatingLabel: { [K in RatingValue]: string } = {
+	[-1]: 'Unzureichend',
+	11: 'Nützlich'
+} as const;
+
 export interface Datastore {
 	get_questions(
 		username: string,
