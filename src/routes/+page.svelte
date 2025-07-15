@@ -4,35 +4,52 @@
 	import Question from '$lib/components/question.svelte';
 
 	import { toast } from 'svelte-sonner';
-	import { data as data } from '$lib/page';
 	import type { PageProps } from './$types';
+	import { SvelteMap } from 'svelte/reactivity';
+	import type { RatingValue } from '$lib/db/datastore';
+	import type { Answer as AnswerT } from '$lib/db/datastore';
+	import { enhance } from '$app/forms';
 
-	let { data: d }: PageProps = $props();
+	let { data }: PageProps = $props();
 
-	const ratings = $state(d.questions.map((item) => Array(item.answers.length).fill(null)));
-
-	function sendData() {
-		console.log('Bewertungen:', ratings);
-		toast('Bewertung gesendet', {
-			description: 'Danke für dein Feedback!'
-		});
+	function onResult({ type }: { type: 'success' | 'error' }) {
+		if (type === 'success') {
+			toast('Bewertung gesendet', {
+				description: 'Danke für dein Feedback!',
+				style: 'success'
+			});
+		} else {
+			toast('Fehler beim Senden der Bewertung', {
+				style: 'error'
+			});
+		}
 	}
+
+	let ratings = new SvelteMap<AnswerT['cuid2'], RatingValue | undefined>();
 </script>
 
 <div class="flex flex-col items-center justify-center min-h-screen bg-white p-10">
 	<h1 class="text-3xl font-bold mb-10 text-center">HauKIvaluation</h1>
 
-	{#each d.questions as item, questionIndex}
-		<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
-			<Question content={item.content} />
+	<form method="POST" use:enhance={{ onResult }} action="?/submit_ratings">
+		{#each data.questions as question (question.cuid2)}
+			<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
+				<Question content={question.content} />
 
-			{#each item.answers as answerText, answerIndex}
-				<div class="flex justify-center">
-					<Answer index={answerIndex} answer={answerText} rating={ratings[questionIndex]} />
-				</div>
-			{/each}
-		</div>
-	{/each}
+				{#each question.answers as answer (answer.cuid2)}
+					<div class="flex justify-center">
+						<Answer
+							{answer}
+							rating={ratings.get(answer.cuid2)}
+							setRating={(rating) => ratings.set(answer.cuid2, rating)}
+						/>
+					</div>
+				{/each}
+			</div>
+		{/each}
 
-	<Submit onClick={sendData} />
+		<input type="hidden" value={JSON.stringify([...ratings.entries()])} name="ratings" />
+
+		<Submit type="submit" />
+	</form>
 </div>
