@@ -1,15 +1,14 @@
 <script lang="ts">
 	import Button from '$lib/components/button.svelte';
+	import { Rating, RatingLabel, type Answer, type RatingValue } from '$lib/db/datastore';
 
-	let {
-		index,
-		answer,
-		rating
-	}: { index: number; answer: { content: string }; rating: (string | null)[] } = $props();
+	type AnswerProps = {
+		answer: Answer;
+		rating: RatingValue | undefined;
+		setRating: (r: RatingValue) => void;
+	};
 
-	function select(choice: string) {
-		rating[index] = choice;
-	}
+	let { answer, rating, setRating }: AnswerProps = $props();
 </script>
 
 <div
@@ -19,17 +18,20 @@
 
 	<div class="flex space-x-4">
 		<Button
-			label="Nützlich"
+			type="button"
 			color="green"
-			selected={rating[index] === 'Nützlich'}
-			onClick={() => select('Nützlich')}
-		/>
+			selected={rating === Rating.Useful}
+			onclick={() => setRating(Rating.Useful)}
+			>{RatingLabel[Rating.Useful]}
+		</Button>
 
 		<Button
-			label="Unzureichend"
+			type="button"
 			color="red"
-			selected={rating[index] === 'Unzureichend'}
-			onClick={() => select('Unzureichend')}
-		/>
+			selected={rating === Rating.NotUseful}
+			onclick={() => setRating(Rating.NotUseful)}
+		>
+			{RatingLabel[Rating.NotUseful]}
+		</Button>
 	</div>
 </div>
