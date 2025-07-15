@@ -15,13 +15,6 @@
 
     toast('Bewertung gesendet', {
       description: 'Danke für dein Feedback!',
-      action: {
-        label: 'Rückgängig',
-        onClick: () => {
-          console.log('Bewertung zurückgenommen');
-          // evtl. ratings resetten oder andere Rückgängig-Logik
-        }
-      }
     });
   }
 </script>
