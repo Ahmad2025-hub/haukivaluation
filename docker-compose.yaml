@@ -6,6 +6,8 @@ services:
       target: production
     container_name: haukivaluation-prod
     restart: unless-stopped
+    networks:
+      - haukinet
     ports:
       - '3000:3000'
     volumes:
