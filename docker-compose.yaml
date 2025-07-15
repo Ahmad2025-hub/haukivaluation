@@ -7,7 +7,7 @@ services:
     container_name: haukivaluation-prod
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - '3000:3000'
     volumes:
       - /etc/hostname:/host/etc/hostname:ro
     environment:
@@ -17,7 +17,7 @@ services:
       - HOST_HEADER=x-forwarded-host
       - XFF_DEPTH=2
     healthcheck:
-      test: ["CMD", "curl", "--silent", "--fail", "http://localhost:3000/evaluation"]
+      test: ['CMD', 'curl', '--silent', '--fail', 'http://localhost:3000/evaluation']
       interval: 30s
       timeout: 10s
       retries: 3
