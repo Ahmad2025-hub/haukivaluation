@@ -1,7 +1,9 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
+import supabase from '@supabase/supabase-js';
+import { error } from '@sveltejs/kit';
 
 export class Supabase {
-	private static instance: SupabaseClient;
+	private static instance: supabase.SupabaseClient;
 
 	public static connect(url: string, key: string) {
 		if (this.instance) return;
@@ -11,7 +13,7 @@ export class Supabase {
 
 	public static getInstance() {
 		if (!this.instance) {
-			throw new Error('Error: Supabase not connected!');
+			error(500, 'Error: Supabase not connected!');
 		}
 		return this.instance!;
 	}

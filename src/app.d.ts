@@ -1,13 +1,13 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import type { Supabase } from '$lib/db/supabase';
+import type { Datastore } from '$lib/db/datastore';
 
 // for information about these interfaces
 declare global {
 	namespace App {
 		// interface Error {}
 		interface Locals {
-			supabase: Supabase;
+			datastore: Datastore;
 		}
 		// interface PageData {}
 		// interface PageState {}

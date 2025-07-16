@@ -1,14 +1,22 @@
 version: '3.9'
 
 services:
-  sveltekit:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-    container_name: haukivaluation-dev
-    ports:
-      - '5173:5173'
-    volumes:
-      - .:/app
-      - /app/node_modules
-    command: npm run dev -- --host
+    sveltekit:
+        build:
+            context: .
+            dockerfile: Dockerfile.dev
+        container_name: haukivaluation-dev
+        ports:
+            - '5173:5173'
+        volumes:
+            - .:/app
+            - /app/node_modules
+        command: npm run dev -- --host
+        networks:
+            - haukinet
+
+networks:
+    haukinet:
+        name: haukinet
+        external: true
+        driver: bridge

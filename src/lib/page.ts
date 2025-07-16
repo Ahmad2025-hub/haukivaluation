@@ -2,7 +2,10 @@ export const data = [
 	{
 		id: 1,
 		question: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Maxime, tempore.',
-		answers: ['Quis architecto illo omnis.', 'Repellendus officia vitae repudiandae vero delectus?']
+		answers: [
+			'Quis architecto illo omnis.',
+			'Repellendus officia vitae repudiandae vero delectus?'
+		]
 	},
 	{
 		id: 2,
