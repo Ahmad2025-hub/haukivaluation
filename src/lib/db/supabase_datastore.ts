@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import type { Answer, Question, RatingValue } from '$lib/db/datastore';
 import type { Datastore } from '$lib/db/datastore';
 import { Supabase } from '$lib/db/supabase';
@@ -16,7 +17,7 @@ export class SupabaseDatastore implements Datastore {
 
 	private static getInstance() {
 		if (!this.instance) {
-			throw new Error('Error: SupabaseDatastore not connected!');
+			error(500, 'SupabaseDatastore not connected!');
 		}
 		return this.instance;
 	}
@@ -28,7 +29,7 @@ export class SupabaseDatastore implements Datastore {
 	): Promise<Question[]> {
 		try {
 			// supabase-function call
-			const { data, error } = await SupabaseDatastore.getInstance().rpc(
+			const { data, error: err } = await SupabaseDatastore.getInstance().rpc(
 				'get_questions_for_user',
 				{
 					p_user_name: username,
@@ -37,9 +38,8 @@ export class SupabaseDatastore implements Datastore {
 				}
 			);
 
-			if (error) {
-				console.error('Error executing get_questions_for_user:', error);
-				return [];
+			if (err) {
+				error(500, `Error executing get_questions_for_user: ${error}`);
 			}
 
 			if (!data || data.length === 0) {
@@ -69,9 +69,8 @@ export class SupabaseDatastore implements Datastore {
 
 			// change Map in Question[] Array
 			return Array.from(questionsMap.values());
-		} catch (error) {
-			console.error('Error in get_questions:', error);
-			return [];
+		} catch (err) {
+			error(500, `Error in get_questions ${err}`);
 		}
 	}
 
@@ -82,11 +81,11 @@ export class SupabaseDatastore implements Datastore {
 	): Promise<void> {
 		// validation of parameters
 		if (!username || !answer_cuid2 || score === undefined || score === null) {
-			throw new Error('All parameters (username, answer, score) are required');
+			error(400, 'All parameters (username, answer, score) are required');
 		}
 
 		if (!(score === -1 || score === 11)) {
-			throw new Error('Rating score must be an integer between 1 and 5');
+			error(400, 'Rating score must be an integer between 1 and 5');
 		}
 
 		// fetch userID
@@ -96,11 +95,8 @@ export class SupabaseDatastore implements Datastore {
 			.eq('user_name', username)
 			.single();
 
-		if (userError) {
-			throw new Error(`User lookup failed: ${userError.message}`);
-		}
-		if (!user) {
-			throw new Error(`User not found: ${username}`);
+		if (userError || !user) {
+			error(401, `User lookup failed: ${userError?.message}`);
 		}
 
 		// test for existing rating
@@ -113,10 +109,10 @@ export class SupabaseDatastore implements Datastore {
 				.maybeSingle();
 
 		if (ratingCheckError) {
-			throw new Error(`Rating check failed: ${ratingCheckError.message}`);
+			error(400, `Rating check failed: ${ratingCheckError.message}`);
 		}
 		if (existingRating) {
-			throw new Error(`User ${username} has already rated answer ${answer_cuid2}`);
+			error(400, `User ${username} has already rated answer ${answer_cuid2}`);
 		}
 
 		// safe new rating
@@ -128,7 +124,7 @@ export class SupabaseDatastore implements Datastore {
 		});
 
 		if (insertError) {
-			throw new Error(`Rating submission failed: ${insertError.message}`);
+			error(400, `Rating submission failed: ${insertError.message}`);
 		}
 	}
 }
