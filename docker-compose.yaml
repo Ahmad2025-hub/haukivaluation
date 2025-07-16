@@ -18,6 +18,7 @@ services:
       - PROTOCOL_HEADER=x-forwarded-proto
       - HOST_HEADER=x-forwarded-host
       - XFF_DEPTH=2
+      - PUBLIC_BASE_PATH=/evaluation
     healthcheck:
       test: ['CMD', 'curl', '--silent', '--fail', 'http://localhost:3000/evaluation']
       interval: 30s
