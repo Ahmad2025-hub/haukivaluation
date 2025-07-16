@@ -213,7 +213,6 @@ hostname -f
 [source,bash]
 ----
 cat > .env.sp23.imn.htwk-leipzig.de << EOF
-PUBLIC_BASE_PATH=/evaluation
 ORIGIN=https://sp23.imn.htwk-leipzig.de
 PUBLIC_API_URL=https://sp23.imn.htwk-leipzig.de/evaluation/api
 EOF
@@ -223,7 +222,6 @@ EOF
 [source,bash]
 ----
 cat > .env.debuerreotype << EOF
-PUBLIC_BASE_PATH=/evaluation
 ORIGIN=http://localhost:3000
 PUBLIC_API_URL=http://localhost:3000/evaluation/api
 EOF
