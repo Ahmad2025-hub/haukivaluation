@@ -4,7 +4,7 @@ import type { Answer, RatingValue } from '$lib/db/datastore';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// TODO: use username provided by user, use 'test_user' for now
-	const questions = await locals.datastore.get_questions('test_user', 50, 10);
+	const questions = await locals.datastore.get_questions('test_user1', 50, 10);
 	return {
 		questions
 	};
@@ -18,7 +18,7 @@ export const actions = {
 			const ratings = JSON.parse(formEntry) as [Answer['cuid2'], RatingValue][];
 			for (const [answer_cuid2, rating] of ratings) {
 				// TODO: use username provided by user, use 'test_user' for now
-				await locals.datastore.submit_rating('test_user', answer_cuid2, rating);
+				await locals.datastore.submit_rating('test_user1', answer_cuid2, rating);
 			}
 			redirect(303, '/');
 		} else {

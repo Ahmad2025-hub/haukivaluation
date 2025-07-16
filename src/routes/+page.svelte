@@ -26,7 +26,6 @@
 					toast('Fehler beim Senden der Bewertung', {
 						style: 'error'
 					});
-					return;
 				}
 
 				if (result.type === 'success') {
@@ -36,6 +35,7 @@
 					});
 				}
 
+				ratings.clear();
 				await applyAction(result);
 			};
 		}}
