@@ -27,7 +27,7 @@ services:
       start_period: 40s
 
 networks:
-  haukinet:
-    name: haukinet
-    external: true
-    driver: bridge
+    haukinet:
+        name: haukinet
+        driver: bridge
+        external: true
