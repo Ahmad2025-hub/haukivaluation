@@ -38,6 +38,22 @@ git --version
 make --version  # Optional
 ----
 
+*Configure Environment*
+
+This must be done for local development and production deployment.
+
+[source,bash]
+----
+cp .env.example .env.$(hostname -f)
+----
+`.env.<your-hostname>` should contain the following variables:
+
+[source,bash]
+----
+SUPABASE_URL=<path-to-your-supabase-instance>
+SUPABASE_ANON_KEY=<anon-key-of-your-supabase-instance>
+----
+
 === First-Time Setup 🎯
 
 *Complete setup for new users:*
