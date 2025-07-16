@@ -8,22 +8,9 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import type { RatingValue } from '$lib/db/datastore';
 	import type { Answer as AnswerT } from '$lib/db/datastore';
-	import { enhance } from '$app/forms';
+	import { applyAction, enhance } from '$app/forms';
 
 	let { data }: PageProps = $props();
-
-	function onResult({ type }: { type: 'success' | 'error' }) {
-		if (type === 'success') {
-			toast('Bewertung gesendet', {
-				description: 'Danke für dein Feedback!',
-				style: 'success'
-			});
-		} else {
-			toast('Fehler beim Senden der Bewertung', {
-				style: 'error'
-			});
-		}
-	}
 
 	let ratings = new SvelteMap<AnswerT['cuid2'], RatingValue | undefined>();
 </script>
@@ -31,7 +18,29 @@
 <div class="flex flex-col items-center justify-center min-h-screen bg-white p-10">
 	<h1 class="text-3xl font-bold mb-10 text-center">HauKIvaluation</h1>
 
-	<form method="POST" use:enhance={{ onResult }} action="?/submit_ratings">
+	<form
+		method="POST"
+		use:enhance={() => {
+			return async ({ result }) => {
+				if (result.type === 'error') {
+					toast('Fehler beim Senden der Bewertung', {
+						style: 'error'
+					});
+					return;
+				}
+
+				if (result.type === 'success') {
+					toast('Bewertung gesendet', {
+						description: 'Danke für dein Feedback!',
+						style: 'success'
+					});
+				}
+
+				await applyAction(result);
+			};
+		}}
+		action="?/submit_ratings"
+	>
 		{#each data.questions as question (question.cuid2)}
 			<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
 				<Question content={question.content} />
