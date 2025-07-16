@@ -6,7 +6,9 @@ const config = {
 	kit: {
 		adapter: adapter(),
 		paths: {
-			base: process.env.PUBLIC_BASE_PATH || ''
+			base: process.env.PUBLIC_BASE_PATH || '',
+			assets: process.env.PUBLIC_BASE_PATH || '',
+			relative: false
 		}
 	}
 };
