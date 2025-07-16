@@ -6,6 +6,8 @@ services:
       target: production
     container_name: haukivaluation-prod
     restart: unless-stopped
+    networks:
+      - haukinet
     ports:
       - '3000:3000'
     volumes:
@@ -22,3 +24,9 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+
+networks:
+  haukinet:
+    name: haukinet
+    external: true
+    driver: bridge
