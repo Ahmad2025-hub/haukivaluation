@@ -28,11 +28,14 @@ export class SupabaseDatastore implements Datastore {
 	): Promise<Question[]> {
 		try {
 			// supabase-function call
-			const { data, error } = await SupabaseDatastore.getInstance().rpc('get_questions_for_user', {
-				p_user_name: username,
-				p_max_questions: max_questions,
-				p_max_answers_per_question: max_answer_per_question
-			});
+			const { data, error } = await SupabaseDatastore.getInstance().rpc(
+				'get_questions_for_user',
+				{
+					p_user_name: username,
+					p_max_questions: max_questions,
+					p_max_answers_per_question: max_answer_per_question
+				}
+			);
 
 			if (error) {
 				console.error('Error executing get_questions_for_user:', error);
@@ -101,12 +104,13 @@ export class SupabaseDatastore implements Datastore {
 		}
 
 		// test for existing rating
-		const { data: existingRating, error: ratingCheckError } = await SupabaseDatastore.getInstance()
-			.from('rating')
-			.select('cuid2')
-			.eq('user_cuid2', user.cuid2)
-			.eq('answer_cuid2', answer_cuid2)
-			.maybeSingle();
+		const { data: existingRating, error: ratingCheckError } =
+			await SupabaseDatastore.getInstance()
+				.from('rating')
+				.select('cuid2')
+				.eq('user_cuid2', user.cuid2)
+				.eq('answer_cuid2', answer_cuid2)
+				.maybeSingle();
 
 		if (ratingCheckError) {
 			throw new Error(`Rating check failed: ${ratingCheckError.message}`);

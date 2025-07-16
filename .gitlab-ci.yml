@@ -1,41 +1,41 @@
 stages:
-  - lint
-  - deploy
+    - lint
+    - deploy
 
 .base_pre-commit:
-  stage: lint
-  interruptible: true
-  image:
-    name: python:3.11
-  before_script:
-    - pip install pre-commit
+    stage: lint
+    interruptible: true
+    image:
+        name: python:3.11
+    before_script:
+        - pip install pre-commit
 
 pre-commit_trailing-whitespace:
-  extends: .base_pre-commit
-  script:
-    - pre-commit run trailing-whitespace --all-files --show-diff-on-failure
+    extends: .base_pre-commit
+    script:
+        - pre-commit run trailing-whitespace --all-files --show-diff-on-failure
 
 pre-commit_end-of-file-fixer:
-  extends: .base_pre-commit
-  script:
-    - pre-commit run end-of-file-fixer --all-files
+    extends: .base_pre-commit
+    script:
+        - pre-commit run end-of-file-fixer --all-files
 
 deploy_job:
-  stage: deploy
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "4-deploymentpipeline-fur-sveltekit"
-  before_script:
-    - echo "Deploying to server..."
-    - mkdir -p ~/.ssh
-    - echo "$SSH_KEY_PATH" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - echo -e "Host *\n  IdentityFile ~/.ssh/id_rsa\n  StrictHostKeyChecking no" > ~/.ssh/config
-  script:
-    - ssh "$SERVER_USER@$SERVER_IP" "echo 'Verbindung hat geklappt'"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git checkout $CI_COMMIT_REF_NAME"
-    - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin && git reset --hard origin/$CI_COMMIT_REF_NAME"
-    - ssh "$SERVER_USER@$SERVER_IP" 'cp /etc/haukivaluation/.env.$(hostname -f) /opt/haukivaluation/'
-    - ssh "$SERVER_USER@$SERVER_IP" "bash /opt/haukivaluation/deploy.sh"
-    - echo "Deploying branch $CI_COMMIT_REF_NAME to server successful"
+    stage: deploy
+    rules:
+        - if: $CI_COMMIT_BRANCH == "main"
+        - if: $CI_COMMIT_BRANCH == "4-deploymentpipeline-fur-sveltekit"
+    before_script:
+        - echo "Deploying to server..."
+        - mkdir -p ~/.ssh
+        - echo "$SSH_KEY_PATH" > ~/.ssh/id_rsa
+        - chmod 600 ~/.ssh/id_rsa
+        - echo -e "Host *\n  IdentityFile ~/.ssh/id_rsa\n  StrictHostKeyChecking no" > ~/.ssh/config
+    script:
+        - ssh "$SERVER_USER@$SERVER_IP" "echo 'Verbindung hat geklappt'"
+        - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin"
+        - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git checkout $CI_COMMIT_REF_NAME"
+        - ssh "$SERVER_USER@$SERVER_IP" "cd /opt/haukivaluation && git fetch origin && git reset --hard origin/$CI_COMMIT_REF_NAME"
+        - ssh "$SERVER_USER@$SERVER_IP" 'cp /etc/haukivaluation/.env.$(hostname -f) /opt/haukivaluation/'
+        - ssh "$SERVER_USER@$SERVER_IP" "bash /opt/haukivaluation/deploy.sh"
+        - echo "Deploying branch $CI_COMMIT_REF_NAME to server successful"
