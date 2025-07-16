@@ -46,6 +46,7 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.11",
-		"tailwindcss": "^4.1.11"
+		"tailwindcss": "^4.1.11",
+		"@supabase/supabase-js": "^2.50.3"
 	}
 }
