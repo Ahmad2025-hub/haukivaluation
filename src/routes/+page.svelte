@@ -28,6 +28,7 @@
 					});
 				}
 
+        
 				if (result.type === 'success') {
 					toast('Bewertung gesendet', {
 						description: 'Danke für dein Feedback!',
