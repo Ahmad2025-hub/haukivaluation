@@ -3,6 +3,8 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Page from './+page.svelte';
 
+import { questions } from '$lib/test/mocks/data/questions';
+
 describe('/+page.svelte', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
