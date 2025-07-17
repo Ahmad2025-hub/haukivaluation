@@ -2,7 +2,7 @@
 	import Answer from '$lib/components/answer.svelte';
 	import Submit from '$lib/components/submit.svelte';
 	import Question from '$lib/components/question.svelte';
-	import Login from '$lib/components/Login.svelte';
+	import Login from '$lib/components/login.svelte';
 	
 	import { toast } from 'svelte-sonner';
 	import type { PageProps } from '../$types';
