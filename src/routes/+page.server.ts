@@ -1,6 +1,7 @@
 import { fail, redirect, type Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { Answer, RatingValue } from '$lib/db/datastore';
+import { base } from '$app/paths';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	// TODO: use username provided by user, use 'test_user' for now
@@ -20,7 +21,7 @@ export const actions = {
 				// TODO: use username provided by user, use 'test_user' for now
 				await locals.datastore.submit_rating('test_user1', answer_cuid2, rating);
 			}
-			redirect(303, '/');
+			redirect(303, base);
 		} else {
 			fail(400);
 		}
