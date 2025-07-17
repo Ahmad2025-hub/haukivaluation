@@ -39,7 +39,7 @@ export class SupabaseDatastore implements Datastore {
 			);
 
 			if (err) {
-				error(500, `Error executing get_questions_for_user: ${error}`);
+				error(500, `Error executing get_questions_for_user: ${err.message}`);
 			}
 
 			if (!data || data.length === 0) {
