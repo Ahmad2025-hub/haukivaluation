@@ -4,16 +4,21 @@ import { render } from 'vitest-browser-svelte';
 import Page from './+page.svelte';
 
 describe('/+page.svelte', () => {
-	it('should render login form with input and submit button', async () => {
+	it('should render and allow interaction with login form', async () => {
 		await render(Page, {
 			data: { questions: [] },
 			form: null
 		});
-	
-		await expect.element(page.getByTestId('username-input')).toBeInTheDocument();
-		await expect
-			.element(page.getByRole('button', { name: 'Anmelden' }))
-			.toBeInTheDocument();
+
+		const input = page.getByTestId('username-input');
+		const button = page.getByRole('button', { name: 'Anmelden' });
+
+		await expect.element(input).toBeInTheDocument();
+		await expect.element(button).toBeInTheDocument();
+
+		await input.fill('MaxMustermann'); 
+		await expect(input).toHaveValue('MaxMustermann');
+
+		await button.click(); 
 	});
-	
 });
