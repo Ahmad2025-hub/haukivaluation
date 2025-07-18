@@ -4,7 +4,7 @@ import type { Answer, RatingValue } from '$lib/db/datastore';
 import { base } from '$app/paths';
 
 export const load: PageServerLoad = async ({ locals }) => {
-	// TODO: Username dynamisch aus Session holen (z. B. locals.user.name)
+	
 	const questions = await locals.datastore.get_questions('test_user1', 50, 10);
 	return {
 		questions
@@ -35,9 +35,6 @@ export const actions: Actions = {
 				}
 			};
 		}
-
-		// Optional: In locals speichern oder Session setzen
-		// locals.user = user;
 
 		return {
 			status: 200,
