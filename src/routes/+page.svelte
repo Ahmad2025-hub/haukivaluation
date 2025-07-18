@@ -76,6 +76,7 @@
 	<input
 		type="text"
 		name="username"
+		data-testid="username-input"
 		bind:value={username}
 		placeholder="Name eingeben"
 		class="w-full mb-2 p-2 border rounded"
