@@ -6,7 +6,7 @@ import Page from './+page.svelte';
 describe('/+page.svelte', () => {
 	it('should render and allow interaction with login form', async () => {
 		await render(Page, {
-			data: { questions: [] },
+			data: { questions: [], loggedIn: false },
 			form: null
 		});
 
@@ -16,9 +16,9 @@ describe('/+page.svelte', () => {
 		await expect.element(input).toBeInTheDocument();
 		await expect.element(button).toBeInTheDocument();
 
-		await input.fill('MaxMustermann'); 
+		await input.fill('MaxMustermann');
 		await expect(input).toHaveValue('MaxMustermann');
 
-		await button.click(); 
+		await button.click();
 	});
 });
