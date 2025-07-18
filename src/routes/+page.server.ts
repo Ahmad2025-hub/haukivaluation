@@ -34,7 +34,6 @@ export const actions: Actions = {
 			for (const [answer_cuid2, rating] of ratings) {
 				await locals.datastore.submit_rating(locals.user.user_name, answer_cuid2, rating);
 			}
-			redirect(303, base);
 		} else {
 			fail(400);
 		}
@@ -65,5 +64,10 @@ export const actions: Actions = {
 		locals.user = user;
 
 		redirect(303, base);
+	},
+
+	logout: async ({ cookies, locals }) => {
+		cookies.delete('user', { path: base });
+		locals.user = undefined;
 	}
 } satisfies Actions;
