@@ -23,6 +23,7 @@ pre-commit_end-of-file-fixer:
 
 test_job:
     stage: test
+    image: node:22-alpine
     before_script:
         - npm install
     script:
