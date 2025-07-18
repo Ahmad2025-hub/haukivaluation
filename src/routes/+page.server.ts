@@ -59,8 +59,6 @@ export const actions: Actions = {
 
 		cookies.set('user', JSON.stringify(user), { path: base });
 		locals.user = user;
-
-		redirect(303, base);
 	},
 
 	logout: async ({ cookies, locals }) => {

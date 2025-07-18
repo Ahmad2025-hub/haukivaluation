@@ -45,7 +45,10 @@
 			action="?/submit_ratings"
 		>
 			{#each data.questions as question (question.cuid2)}
-				<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
+				<div
+					data-testid="haukivaluation-question-card"
+					class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50"
+				>
 					<Question content={question.content} />
 
 					{#each question.answers as answer (answer.cuid2)}
@@ -60,7 +63,12 @@
 				</div>
 			{/each}
 
-			<input type="hidden" value={JSON.stringify([...ratings.entries()])} name="ratings" />
+			<input
+				data-testid="ratings_json"
+				type="hidden"
+				value={JSON.stringify([...ratings.entries()])}
+				name="ratings"
+			/>
 
 			<Submit type="submit" />
 		</form>
