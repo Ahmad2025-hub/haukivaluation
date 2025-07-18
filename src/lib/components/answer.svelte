@@ -2,6 +2,8 @@
 	import Button from '$lib/components/button.svelte';
 	import { Rating, RatingLabel, type Answer, type RatingValue } from '$lib/db/datastore';
 
+	import { marked } from 'marked';
+
 	type AnswerProps = {
 		answer: Answer;
 		rating: RatingValue | undefined;
@@ -12,9 +14,9 @@
 </script>
 
 <div
-	class="flex flex-col items-center justify-center bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-full"
+	class="flex flex-col items-start justify-center text-left bg-gray-100 p-6 rounded-xl shadow-md mb-8 w-full"
 >
-	<p class="mb-4 text-center">{answer.content}</p>
+	<p class="mb-4 text-left">{@html marked.parse(answer.content)}</p>
 
 	<div class="flex space-x-4">
 		<Button
