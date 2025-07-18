@@ -2,17 +2,16 @@
 	import Answer from '$lib/components/answer.svelte';
 	import Submit from '$lib/components/submit.svelte';
 	import Question from '$lib/components/question.svelte';
-	import Login from '$lib/components/login.svelte';
 	
 	import { toast } from 'svelte-sonner';
-	import type { PageProps } from '../$types';
+	import type { PageProps } from './$types';
 	import { SvelteMap } from 'svelte/reactivity';
 	import type { RatingValue } from '$lib/db/datastore';
 	import type { Answer as AnswerT } from '$lib/db/datastore';
 	import { applyAction, enhance } from '$app/forms';
 
-	let { data }: PageProps = $props();
-
+	let username = '';
+	let { data, form }: PageProps & { form: any } = $props();
 	let ratings = new SvelteMap<AnswerT['cuid2'], RatingValue | undefined>();
 </script>
 
@@ -66,6 +65,36 @@
 </div>
 
 <div class="absolute top-4 left-4 z-50">
-	<Login />
+	<form
+	method="POST"
+	action="?/verify_user"
+	use:enhance
+	class="bg-white border rounded-md p-4 shadow-md w-64"
+>
+	<h2 class="text-lg font-bold mb-2">Benutzername</h2>
+
+	<input
+		type="text"
+		name="username"
+		bind:value={username}
+		placeholder="Name eingeben"
+		class="w-full mb-2 p-2 border rounded"
+		required
+	/>
+
+	<button
+		type="submit"
+		class="bg-blue-500 text-white px-4 py-2 rounded w-full"
+	>
+		Anmelden
+	</button>
+
+	{#if form?.message}
+		<p class={`mt-2 text-sm ${form.success ? 'text-green-600' : 'text-red-500'}`}>
+			{form.message}
+		</p>
+	{/if}
+</form>
+
 </div>
 

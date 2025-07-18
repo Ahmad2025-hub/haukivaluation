@@ -1,25 +1,35 @@
 import type { Actions } from '@sveltejs/kit';
 
 export const actions: Actions = {
-    verify_user: async ({ request, locals }) => {
-        const data = await request.formData();
-        const username = data.get('username')?.toString();
+	verify_user: async ({ request, locals }) => {
+		const data = await request.formData();
+		const username = data.get('username')?.toString();
 
-        if (!username) {
-            return { success: false, message: 'Kein Benutzername eingegeben' };
-        }
+		if (!username) {
+			return {
+				status: 400,
+				data: {
+					message: 'Kein Benutzername eingegeben'
+				}
+			};
+		}
 
-        const user = await locals.datastore.get_user_by_name(username);
+		const user = await locals.datastore.get_user_by_name(username);
 
-        if (!user) {
-            return { success: false, message: 'Benutzer nicht gefunden' };
-        }
+		if (!user) {
+			return {
+				status: 404,
+				data: {
+					message: 'Benutzer nicht gefunden'
+				}
+			};
+		}
 
-        return {
-            success: true,
-            message: `Willkommen, ${user.user_name}`
-        };
-    }
+		return {
+			status: 200,
+			data: {
+				message: `Willkommen, ${user.user_name}`
+			}
+		};
+	}
 };
-
-
