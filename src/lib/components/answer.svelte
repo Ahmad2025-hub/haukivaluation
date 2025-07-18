@@ -33,5 +33,11 @@
 		>
 			{RatingLabel[Rating.NotUseful]}
 		</Button>
+
+		<!--
+  {#if message}
+    <p class="mt-4 text-black-700 font-semibold">{message}</p>
+  {/if}
+     -->
 	</div>
 </div>

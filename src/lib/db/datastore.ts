@@ -22,16 +22,24 @@ export const RatingLabel: { [K in RatingValue]: string } = {
 	11: 'Nützlich'
 } as const;
 
+export type User = {
+	cuid2: string;
+	user_name: string;
+	created_at: string;
+};
+
 export interface Datastore {
 	get_questions(
-		username: string,
+		user_name: string,
 		max_questions: number,
 		max_answer_per_question: number
 	): Promise<Question[]>;
 
 	submit_rating(
-		username: string,
+		user_name: string,
 		answer_cuid2: Answer['cuid2'],
 		score: RatingValue
 	): Promise<void>;
+
+	get_user_by_name(user_name: string): Promise<User | null>;
 }

@@ -1,30 +1,30 @@
 services:
-  sveltekit:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: production
-    container_name: haukivaluation-prod
-    restart: unless-stopped
-    networks:
-      - haukinet
-    ports:
-      - '3000:3000'
-    volumes:
-      - /etc/hostname:/host/etc/hostname:ro
-    environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - PROTOCOL_HEADER=x-forwarded-proto
-      - HOST_HEADER=x-forwarded-host
-      - XFF_DEPTH=2
-      - PUBLIC_BASE_PATH=/evaluation
-    healthcheck:
-      test: ['CMD', 'curl', '--silent', '--fail', 'http://localhost:3000/evaluation']
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+    sveltekit:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            target: production
+        container_name: haukivaluation-prod
+        restart: unless-stopped
+        networks:
+            - haukinet
+        ports:
+            - '3000:3000'
+        volumes:
+            - /etc/hostname:/host/etc/hostname:ro
+        environment:
+            - NODE_ENV=production
+            - PORT=3000
+            - PROTOCOL_HEADER=x-forwarded-proto
+            - HOST_HEADER=x-forwarded-host
+            - XFF_DEPTH=2
+            - PUBLIC_BASE_PATH=/evaluation
+        healthcheck:
+            test: ['CMD', 'curl', '--silent', '--fail', 'http://localhost:3000/evaluation']
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
 
 networks:
     haukinet:

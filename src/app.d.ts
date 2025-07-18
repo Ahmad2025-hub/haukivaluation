@@ -1,6 +1,6 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 
-import type { Datastore } from '$lib/db/datastore';
+import type { Datastore, User } from '$lib/db/datastore';
 
 // for information about these interfaces
 declare global {
@@ -8,6 +8,7 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			datastore: Datastore;
+			user?: User;
 		}
 		// interface PageData {}
 		// interface PageState {}
