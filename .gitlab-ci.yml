@@ -1,5 +1,6 @@
 stages:
     - lint
+    - test
     - deploy
 
 .base_pre-commit:
@@ -19,6 +20,13 @@ pre-commit_end-of-file-fixer:
     extends: .base_pre-commit
     script:
         - pre-commit run end-of-file-fixer --all-files
+
+test_job:
+    stage: test
+    before_script:
+        - npm install
+    script:
+        - npm run test
 
 deploy_job:
     stage: deploy
