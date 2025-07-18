@@ -25,6 +25,7 @@ export const RatingLabel: { [K in RatingValue]: string } = {
 export type User = {
 	cuid2: string;
 	user_name: string;
+	created_at: string;
 };
 
 export interface Datastore {
@@ -40,5 +41,5 @@ export interface Datastore {
 		score: RatingValue
 	): Promise<void>;
 
-	get_user_by_name(user_name: string): Promise<{ cuid2: string; user_name: string } | null>;
+	get_user_by_name(user_name: string): Promise<User | null>;
 }

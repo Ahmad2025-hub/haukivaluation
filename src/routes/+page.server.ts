@@ -11,9 +11,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 		};
 	}
 
+	console.log('locals.user:', locals.user);
+
 	const questions = await locals.datastore.get_questions(locals.user.user_name, 50, 10);
 	return {
 		questions,
+		user: locals.user,
 		loggedIn: true
 	};
 };
@@ -37,16 +40,14 @@ export const actions: Actions = {
 		}
 	},
 
-	verify_user: async ({ request, locals }) => {
+	verify_user: async ({ request, locals, cookies }) => {
 		const data = await request.formData();
 		const username = data.get('username')?.toString();
 
 		if (!username) {
 			return {
-				status: 400,
-				data: {
-					message: 'Kein Benutzername eingegeben'
-				}
+				success: false,
+				message: 'Kein Benutzername eingegeben'
 			};
 		}
 
@@ -54,18 +55,15 @@ export const actions: Actions = {
 
 		if (!user) {
 			return {
-				status: 404,
-				data: {
-					message: 'Benutzer nicht gefunden'
-				}
+				success: false,
+				message: 'Benutzer nicht gefunden'
 			};
 		}
 
-		return {
-			status: 200,
-			data: {
-				message: `Willkommen, ${user.user_name}`
-			}
-		};
+		console.log('logged in:', user);
+		cookies.set('user', JSON.stringify(user), { path: base });
+		locals.user = user;
+
+		redirect(303, base);
 	}
-};
+} satisfies Actions;

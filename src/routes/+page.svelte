@@ -2,7 +2,7 @@
 	import Answer from '$lib/components/answer.svelte';
 	import Submit from '$lib/components/submit.svelte';
 	import Question from '$lib/components/question.svelte';
-	
+
 	import { toast } from 'svelte-sonner';
 	import type { PageProps } from './$types';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -10,9 +10,10 @@
 	import type { Answer as AnswerT } from '$lib/db/datastore';
 	import { applyAction, enhance } from '$app/forms';
 
-	let username = '';
-	let { data, form }: PageProps & { form: any } = $props();
+	let { data, form }: PageProps = $props();
+
 	let ratings = new SvelteMap<AnswerT['cuid2'], RatingValue | undefined>();
+	let user_name = $state('');
 </script>
 
 <div class="flex flex-col items-center justify-center min-h-screen bg-white p-10">
@@ -28,7 +29,6 @@
 					});
 				}
 
-        
 				if (result.type === 'success') {
 					toast('Bewertung gesendet', {
 						description: 'Danke für dein Feedback!',
@@ -65,37 +65,44 @@
 </div>
 
 <div class="absolute top-4 left-4 z-50">
-	<form
-	method="POST"
-	action="?/verify_user"
-	use:enhance
-	class="bg-white border rounded-md p-4 shadow-md w-64"
->
-	<h2 class="text-lg font-bold mb-2">Benutzername</h2>
-
-	<input
-		type="text"
-		name="username"
-		data-testid="username-input"
-		bind:value={username}
-		placeholder="Name eingeben"
-		class="w-full mb-2 p-2 border rounded"
-		required
-	/>
-
-	<button
-		type="submit"
-		class="bg-blue-500 text-white px-4 py-2 rounded w-full"
-	>
-		Anmelden
-	</button>
-
-	{#if form?.message}
-		<p class={`mt-2 text-sm ${form.success ? 'text-green-600' : 'text-red-500'}`}>
-			{form.message}
+	{#if data.loggedIn}
+		<p class={`mt-2 text-sm text-green-600`}>
+			Willkommen, {data.user.user_name}
 		</p>
+	{:else}
+		<form
+			method="POST"
+			action="?/verify_user"
+			use:enhance
+			class="bg-white border rounded-md p-4 shadow-md w-64"
+		>
+			<h2 class="text-lg font-bold mb-2">Benutzername</h2>
+
+			<input
+				type="text"
+				name="username"
+				data-testid="username-input"
+				bind:value={user_name}
+				placeholder="Name eingeben"
+				class="w-full mb-2 p-2 border rounded"
+				required
+			/>
+
+			<button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded w-full">
+				Anmelden
+			</button>
+
+			{#if form?.message}
+				<p
+					class={[
+						'mt-2 text-sm',
+						form.success && 'text-green-600',
+						!form.success && 'text-red-500'
+					]}
+				>
+					{form.message}
+				</p>
+			{/if}
+		</form>
 	{/if}
-</form>
-
 </div>
-
