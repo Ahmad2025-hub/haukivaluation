@@ -130,15 +130,11 @@ export class SupabaseDatastore implements Datastore {
 	}
 
 	async get_user_by_name(user_name: string) {
-		console.log('DEBUG user_name:', user_name);
-
 		const { data, error } = await this.client
 			.from('evaluation_user')
 			.select('*')
 			.eq('user_name', user_name)
 			.single();
-
-		console.log('DEBUG result:', { data, error });
 
 		if (error) {
 			console.error('Supabase-Fehler:', error.message);

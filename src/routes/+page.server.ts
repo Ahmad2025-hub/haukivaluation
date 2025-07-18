@@ -11,8 +11,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 		};
 	}
 
-	console.log('locals.user:', locals.user);
-
 	const questions = await locals.datastore.get_questions(locals.user.user_name, 50, 10);
 	return {
 		questions,
@@ -59,7 +57,6 @@ export const actions: Actions = {
 			};
 		}
 
-		console.log('logged in:', user);
 		cookies.set('user', JSON.stringify(user), { path: base });
 		locals.user = user;
 

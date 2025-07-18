@@ -14,10 +14,8 @@ export const init: ServerInit = async () => {
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.datastore = new SupabaseDatastore();
 	const userCookie = event.cookies.get('user');
-	console.log('userCookie:', userCookie, event.url);
 	if (userCookie) {
 		const user = JSON.parse(userCookie);
-		console.log('user from cookie:', user);
 		event.locals.user = user;
 	}
 
