@@ -38,7 +38,7 @@
 					}
 
 					ratings.clear();
-					invalidateAll();
+					await invalidateAll();
 					await applyAction(result);
 				};
 			}}
@@ -88,7 +88,7 @@
 						});
 					}
 
-					invalidateAll();
+					await invalidateAll();
 
 					await applyAction(result);
 				};
