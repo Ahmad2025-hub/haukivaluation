@@ -60,7 +60,12 @@
 				</div>
 			{/each}
 
-			<input type="hidden" value={JSON.stringify([...ratings.entries()])} name="ratings" />
+			<input
+				data-testid="ratings_json"
+				type="hidden"
+				value={JSON.stringify([...ratings.entries()])}
+				name="ratings"
+			/>
 
 			<Submit type="submit" />
 		</form>
