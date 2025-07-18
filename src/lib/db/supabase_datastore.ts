@@ -24,7 +24,7 @@ export class SupabaseDatastore implements Datastore {
 	}
 
 	async get_questions(
-		username: string,
+		user_name: string,
 		max_questions: number,
 		max_answer_per_question: number
 	): Promise<Question[]> {
@@ -33,7 +33,7 @@ export class SupabaseDatastore implements Datastore {
 			const { data, error: err } = await SupabaseDatastore.getInstance().rpc(
 				'get_questions_for_user',
 				{
-					p_user_name: username,
+					p_user_name: user_name,
 					p_max_questions: max_questions,
 					p_max_answers_per_question: max_answer_per_question
 				}
@@ -76,13 +76,13 @@ export class SupabaseDatastore implements Datastore {
 	}
 
 	async submit_rating(
-		username: string,
+		user_name: string,
 		answer_cuid2: Answer['cuid2'],
 		score: RatingValue
 	): Promise<void> {
 		// validation of parameters
-		if (!username || !answer_cuid2 || score === undefined || score === null) {
-			error(400, 'All parameters (username, answer, score) are required');
+		if (!user_name || !answer_cuid2 || score === undefined || score === null) {
+			error(400, 'All parameters (user_name, answer, score) are required');
 		}
 
 		if (!(score === -1 || score === 11)) {
@@ -93,7 +93,7 @@ export class SupabaseDatastore implements Datastore {
 		const { data: user, error: userError } = await SupabaseDatastore.getInstance()
 			.from('evaluation_user')
 			.select('cuid2')
-			.eq('user_name', username)
+			.eq('user_name', user_name)
 			.single();
 
 		if (userError || !user) {
@@ -113,7 +113,7 @@ export class SupabaseDatastore implements Datastore {
 			error(400, `Rating check failed: ${ratingCheckError.message}`);
 		}
 		if (existingRating) {
-			error(400, `User ${username} has already rated answer ${answer_cuid2}`);
+			error(400, `User ${user_name} has already rated answer ${answer_cuid2}`);
 		}
 
 		// safe new rating
@@ -127,24 +127,23 @@ export class SupabaseDatastore implements Datastore {
 		if (insertError) {
 			error(400, `Rating submission failed: ${insertError.message}`);
 		}
-	}	
+	}
 
-	async get_user_by_name(username: string) {
-		console.log('DEBUG username:', username);
-	
+	async get_user_by_name(user_name: string) {
+		console.log('DEBUG user_name:', user_name);
+
 		const { data, error } = await this.client
 			.from('evaluation_user')
 			.select('*')
-			.eq('user_name', username)
+			.eq('user_name', user_name)
 			.single();
-	
+
 		console.log('DEBUG result:', { data, error });
-	
+
 		if (error) {
 			console.error('Supabase-Fehler:', error.message);
 		}
-	
+
 		return data;
 	}
-	
 }

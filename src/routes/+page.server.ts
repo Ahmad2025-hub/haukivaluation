@@ -4,14 +4,39 @@ import type { Answer, RatingValue } from '$lib/db/datastore';
 import { base } from '$app/paths';
 
 export const load: PageServerLoad = async ({ locals }) => {
-	
-	const questions = await locals.datastore.get_questions('test_user1', 50, 10);
+	if (!locals.user) {
+		return {
+			questions: [],
+			loggedIn: false
+		};
+	}
+
+	const questions = await locals.datastore.get_questions(locals.user.user_name, 50, 10);
 	return {
-		questions
+		questions,
+		loggedIn: true
 	};
 };
 
 export const actions: Actions = {
+	submit_ratings: async ({ request, locals }) => {
+		if (!locals.user) {
+			return fail(401);
+		}
+
+		const data = await request.formData();
+		const formEntry = data.get('ratings');
+		if (typeof formEntry === 'string') {
+			const ratings = JSON.parse(formEntry) as [Answer['cuid2'], RatingValue][];
+			for (const [answer_cuid2, rating] of ratings) {
+				await locals.datastore.submit_rating(locals.user.user_name, answer_cuid2, rating);
+			}
+			redirect(303, base);
+		} else {
+			fail(400);
+		}
+	},
+
 	verify_user: async ({ request, locals }) => {
 		const data = await request.formData();
 		const username = data.get('username')?.toString();
@@ -42,22 +67,5 @@ export const actions: Actions = {
 				message: `Willkommen, ${user.user_name}`
 			}
 		};
-	},
-
-	submit_ratings: async ({ request, locals }) => {
-		const data = await request.formData();
-		const formEntry = data.get('ratings');
-
-		if (typeof formEntry === 'string') {
-			const ratings = JSON.parse(formEntry) as [Answer['cuid2'], RatingValue][];
-
-			for (const [answer_cuid2, rating] of ratings) {
-				await locals.datastore.submit_rating('test_user1', answer_cuid2, rating);
-			}
-
-			throw redirect(303, base);
-		} else {
-			return fail(400);
-		}
 	}
 };
