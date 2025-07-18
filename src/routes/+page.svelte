@@ -45,7 +45,10 @@
 			action="?/submit_ratings"
 		>
 			{#each data.questions as question (question.cuid2)}
-				<div class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50">
+				<div
+					data-testid="haukivaluation-question-card"
+					class="box mb-8 w-full max-w-4xl p-6 border rounded-xl shadow-md bg-gray-50"
+				>
 					<Question content={question.content} />
 
 					{#each question.answers as answer (answer.cuid2)}

@@ -6,7 +6,6 @@ import { actions } from './+page.server';
 
 import { questions } from '$lib/test/mocks/data/questions';
 import { Rating, type Answer } from '$lib/db/datastore';
-import { base } from '$app/paths';
 
 describe('/+page.svelte', () => {
 	// Create a mock for the datastore
@@ -18,14 +17,14 @@ describe('/+page.svelte', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+	});
 
+	it('should render and allow interaction with login form', async () => {
 		render(Page, {
 			data: { questions: [], loggedIn: false },
 			form: null
 		});
-	});
 
-	it('should render and allow interaction with login form', async () => {
 		const input = page.getByTestId('username-input');
 		await expect.element(input).toBeInTheDocument();
 
@@ -54,10 +53,20 @@ describe('/+page.svelte', () => {
 	});
 
 	it('base page should render', async () => {
+		render(Page, {
+			data: { questions: [], loggedIn: true, user: { user_name: 'test_user1' } },
+			form: null
+		});
+
 		await expect.element(page.getByText('HauKIvaluation')).toBeInTheDocument();
 	});
 
 	it('should render questions and answers', async () => {
+		render(Page, {
+			data: { questions, loggedIn: true, user: { user_name: 'test_user1' } },
+			form: null
+		});
+
 		const qs = page.getByTestId('haukivaluation-question-card');
 
 		for (const question of questions) {
@@ -82,12 +91,22 @@ describe('/+page.svelte', () => {
 	});
 
 	it('should render submit button', async () => {
+		render(Page, {
+			data: { questions, loggedIn: true, user: { user_name: 'test_user1' } },
+			form: null
+		});
+
 		await expect
 			.element(page.getByRole('button').filter({ hasText: 'Bewertung einreichen' }))
 			.toBeInTheDocument();
 	});
 
 	it('should submit ratings', async () => {
+		render(Page, {
+			data: { questions, loggedIn: true, user: { user_name: 'test_user1' } },
+			form: null
+		});
+
 		const submitButton = page.getByRole('button', { name: 'Bewertung einreichen' });
 		expect(submitButton).toBeInTheDocument();
 
@@ -128,19 +147,17 @@ describe('/+page.svelte', () => {
 		};
 
 		const locals = {
-			datastore: mockDatastore
+			datastore: mockDatastore,
+			user: { user_name: 'test_user1' }
 		};
 
 		// Call the actual action with the real data from the UI
-		await expect(
-			actions.submit_ratings({
+		expect(
+			await actions.submit_ratings({
 				request,
 				locals
 			} as any)
-		).rejects.toMatchObject({
-			status: 303,
-			location: base
-		});
+		).toBeUndefined();
 
 		// Now verify the datastore method was called correctly
 		expect(submitRatingMock).toHaveBeenCalledTimes(1);
