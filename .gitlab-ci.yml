@@ -26,6 +26,7 @@ test_job:
     image: node:22-alpine
     before_script:
         - npm install
+        - npx playwright install
     script:
         - npm run test
 
