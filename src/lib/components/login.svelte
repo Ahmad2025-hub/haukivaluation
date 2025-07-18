@@ -29,7 +29,7 @@
 	</button>
 
 	{#if form?.message}
-		<p class={`mt-2 text-sm ${form.success ? 'text-green-600' : 'text-red-500'}`}>
+		<p class={['mt-2 text-sm', form.success && 'text-green-600', !form.success && 'text-red-500']}>
 			{form.message}
 		</p>
 	{/if}
