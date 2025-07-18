@@ -1,42 +1,36 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
+	export let form: any;
+
 	let username = '';
-	let saved = false;
-	let savedName = '';
-
-	function saveUsername() {
-		if (username.trim() !== '') {
-			localStorage.setItem('username', username);
-			savedName = username;
-			saved = true;
-
-			setTimeout(() => {
-				saved = false;
-			}, 10000);
-		}
-	}
 </script>
 
-<!-- ✅ Fixiert oben rechts -->
-<div class="fixed top-6 right-6 z-50 bg-white border rounded-xl p-6 shadow-xl w-80">
-	<h2 class="text-2xl font-semibold mb-4 text-gray-800">Benutzername</h2>
+<form
+	method="POST"
+	use:enhance
+	class="bg-white border rounded-md p-4 shadow-md w-64"
+>
+	<h2 class="text-lg font-bold mb-2">Benutzername</h2>
 
 	<input
 		type="text"
+		name="username"
 		bind:value={username}
 		placeholder="Name eingeben"
-		class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 text-lg"
+		class="w-full mb-2 p-2 border rounded"
+		required
 	/>
 
 	<button
-		on:click={saveUsername}
-		class="w-full bg-blue-600 text-white py-3 rounded-lg text-lg hover:bg-blue-700 transition mt-2"
+		type="submit"
+		class="bg-blue-500 text-white px-4 py-2 rounded w-full"
 	>
 		Anmelden
 	</button>
 
-	{#if saved}
-		<p class="text-green-600 mt-3 text-sm text-center">
-			Eingeloggt als: <strong>{savedName}</strong>
+	{#if form?.message}
+		<p class={`mt-2 text-sm ${form.success ? 'text-green-600' : 'text-red-500'}`}>
+			{form.message}
 		</p>
 	{/if}
-</div>
+</form>

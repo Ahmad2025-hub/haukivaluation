@@ -6,6 +6,7 @@ import { createId } from '@paralleldrive/cuid2';
 import supabase from '@supabase/supabase-js';
 
 export class SupabaseDatastore implements Datastore {
+	private client = Supabase.getInstance();
 	private static instance: supabase.SupabaseClient | undefined;
 
 	public static connect(url: string, key: string) {
@@ -126,5 +127,24 @@ export class SupabaseDatastore implements Datastore {
 		if (insertError) {
 			error(400, `Rating submission failed: ${insertError.message}`);
 		}
+	}	
+
+	async get_user_by_name(username: string) {
+		console.log('DEBUG username:', username);
+	
+		const { data, error } = await this.client
+			.from('evaluation_user')
+			.select('*')
+			.eq('user_name', username)
+			.single();
+	
+		console.log('DEBUG result:', { data, error });
+	
+		if (error) {
+			console.error('Supabase-Fehler:', error.message);
+		}
+	
+		return data;
 	}
+	
 }

@@ -34,4 +34,9 @@ export interface Datastore {
 		answer_cuid2: Answer['cuid2'],
 		score: RatingValue
 	): Promise<void>;
+
+	get_user_by_name(username: string): Promise<{ cuid2: string; user_name: string } | null>;
+
+
 }
+
