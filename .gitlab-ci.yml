@@ -23,11 +23,9 @@ pre-commit_end-of-file-fixer:
 
 test_job:
     stage: test
-    image: node:22-alpine
-    before_script:
-        - npm install
-        - npx playwright install
+    image: mcr.microsoft.com/playwright:v1.53.1-noble
     script:
+        - npm ci
         - npm run test
 
 deploy_job:
